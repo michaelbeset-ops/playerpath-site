@@ -19,8 +19,16 @@ const vragen = [
     a: "Nee en nee. Er zijn geen eenmalige kosten om te beginnen en er is geen minimale looptijd. Je betaalt per maand en zegt per maand op. Als het niet werkt voor jouw school, moet je weg kunnen zonder gedoe.",
   },
   {
-    v: "Kan ik wisselen van pakket?",
-    a: "Elke maand. Begin gerust met Basic om de administratie op orde te krijgen en stap over naar Pro zodra je met rapporten en spelerskaarten wilt werken. Je raakt bij het wisselen niets kwijt.",
+    v: "Kan ik uitbreidingen later aan- of uitzetten?",
+    a: "Elke maand. Begin gerust met de basis om de administratie op orde te krijgen en zet de spelerskaarten erbij zodra je met rapporten wilt werken. Zet je een uitbreiding uit, dan blijven je gegevens bewaard.",
+  },
+  {
+    v: "Wat kost PlayerPath met spelerskaarten?",
+    a: "De basis kost 59 euro per maand en de spelerskaarten 15 euro per maand, samen 74 euro per maand exclusief btw. Wil je ook je eigen logo en kleuren, dan komt daar 15 euro bij. Een extra vestiging kost 25 euro per maand.",
+  },
+  {
+    v: "Kan ik PlayerPath ook in België gebruiken?",
+    a: "Ja. PlayerPath is volledig Nederlandstalig en werkt voor scholen in Nederland en Vlaanderen. Doorlopende incasso loopt via SEPA en werkt ook met Belgische rekeningen. Eenmalig betalen gaat nu met iDEAL; Bancontact zit er nog niet in.",
   },
   {
     v: "Zijn de bedragen inclusief btw?",
@@ -34,8 +42,8 @@ const vragen = [
 ---
 
 <Layout
-  title="Tarieven en pakketten voor voetbalscholen | PlayerPath"
-  description="Drie pakketten voor voetbal- en keeperscholen: Basic 79 euro, Pro 109 euro en Ultimate 239 euro per maand, exclusief btw. Geen kosten per speler, maandelijks opzegbaar."
+  title="Tarieven voor voetbal- en keeperscholen | PlayerPath"
+  description="PlayerPath kost 59 euro per maand excl. btw. Spelerskaarten en eigen huisstijl zet je erbij voor 15 euro. Geen kosten per speler, maandelijks opzegbaar."
 >
   <Nav />
 
@@ -44,12 +52,12 @@ const vragen = [
       kruimel="Tarieven"
       eyebrow="Wat het kost"
       title="Tarieven voor voetbal- en keeperscholen"
-      intro="Eén bedrag per maand, hoeveel spelers je ook hebt. Drie pakketten, van alleen de administratie tot alles onder je eigen naam. Geen kosten per speler, geen opstartkosten, maandelijks opzegbaar."
+      intro="Eén basis voor 59 euro per maand, hoeveel spelers je ook hebt. Wat je extra wilt, zet je er los bij. Geen kosten per speler, geen opstartkosten, maandelijks opzegbaar."
       punten={[
-        "Basic 79 euro per maand",
-        "Pro 109 euro per maand",
-        "Ultimate 239 euro per maand",
-        "Alle bedragen exclusief btw",
+        "Basis 59 euro per maand",
+        "Spelerskaarten 15 euro per maand",
+        "Eigen logo en kleuren 15 euro per maand",
+        "Extra vestiging 25 euro per maand",
       ]}
     />
 

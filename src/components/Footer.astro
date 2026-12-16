@@ -3,8 +3,6 @@
 // Het basispad van de site, zonder slash aan het eind.
 // Op GitHub Pages is dat /playerpath-site, lokaal gewoon leeg.
 const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
-// LET OP: de juridische pagina's bestaan nog niet.
-// Maak ze aan of haal de links weg voordat de site live gaat.
 const kolommen = [
   {
     titel: "PlayerPath",
@@ -12,8 +10,8 @@ const kolommen = [
       { label: "Contact", href: "/#proef-aanvragen" },
       { label: "Tarieven", href: "/#prijs" },
       { label: "Demo inplannen", href: "/#proef-aanvragen" },
-      { label: "Over ons", href: "#" },
-      { label: "Privacyverklaring", href: "#" },
+      { label: "Over ons", href: "/over-ons/" },
+      { label: "Privacyverklaring", href: "/privacy/" },
     ],
   },
   {
@@ -40,11 +38,11 @@ const kolommen = [
   {
     titel: "Voor wie",
     links: [
-      { label: "Keeperscholen", href: "#" },
-      { label: "Voetbalscholen", href: "#" },
-      { label: "Techniektraining", href: "#" },
-      { label: "Clinics en kampen", href: "#" },
-      { label: "Jeugdopleidingen", href: "#" },
+      { label: "Keeperscholen", href: "/software-keeperschool/" },
+      { label: "Voetbalscholen", href: "/software-voetbalschool/" },
+      { label: "Techniektraining", href: "/software-voetbalschool/" },
+      { label: "Clinics en kampen", href: "/software-voetbalschool/" },
+      { label: "Jeugdopleidingen", href: "/spelervolgsysteem/" },
     ],
   },
   {
@@ -52,6 +50,7 @@ const kolommen = [
     links: [
       { label: "Hoe het werkt", href: "/#hoe-het-werkt" },
       { label: "Veelgestelde vragen", href: "/#faq" },
+      { label: "Kennisbank", href: "/kennisbank/" },
       { label: "Demo plannen", href: "/#proef-aanvragen" },
     ],
   },
@@ -64,7 +63,7 @@ const jaar = new Date().getFullYear();
   <div class="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
     <div class="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-[1.5fr_repeat(5,1fr)] lg:gap-8">
       <div class="col-span-2 lg:col-span-1">
-        <a href="#" class="inline-flex items-center">
+        <a href="/" class="inline-flex items-center">
           <img
             src={`${basis}/logo/playerpath-logo-wit.png`}
             alt="PlayerPath"
@@ -103,7 +102,7 @@ const jaar = new Date().getFullYear();
     <div
       class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p class="text-sm leading-relaxed text-white/40">
+      <p class="text-sm leading-relaxed text-white/60">
         &copy; {jaar} PlayerPath. Alle rechten voorbehouden.
         <span class="mx-1.5 text-white/20" aria-hidden="true">&middot;</span>
         Een product van{" "}
@@ -118,12 +117,12 @@ const jaar = new Date().getFullYear();
         <span class="mx-1.5 text-white/20" aria-hidden="true">&middot;</span>
         Dordrecht
       </p>
-      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/40">
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/60">
         <a href="mailto:info@sitefront.nl" class="transition-colors hover:text-accent">
           info@sitefront.nl
         </a>
-        <a href="tel:+31643430003" class="transition-colors hover:text-accent">
-          06 43 43 00 03
+        <a href="tel:+31616220433" class="transition-colors hover:text-accent">
+          06 16 22 04 33
         </a>
       </div>
     </div>

@@ -1,0 +1,128 @@
+{
+  "slug": "playerpath",
+  "site": "https://playerpath.nl",
+  "base": "",
+  "githubPagesUrl": "",
+  "mode": "klant",
+  "language": "nl-NL",
+  "branche": "sport",
+  "strategy": [
+    "landelijk",
+    "ai"
+  ],
+  "brandTerms": [
+    "playerpath",
+    "player path"
+  ],
+  "business": {
+    "schemaType": "Organization",
+    "name": "PlayerPath",
+    "legalName": "Sitefront",
+    "description": "PlayerPath is software voor keeperscholen en voetbalscholen in Nederland en Vlaanderen: online inschrijven, automatische incasso, rooster, aanwezigheid en een spelerskaart die meegroeit met elk rapport.",
+    "kvk": "42057398",
+    "vatID": "",
+    "foundingYear": "",
+    "founder": "",
+    "showAddress": false,
+    "street": "",
+    "postalCode": "",
+    "city": "Dordrecht",
+    "region": "Zuid-Holland",
+    "country": "NL",
+    "geo": {},
+    "phone": "+31616220433",
+    "phoneDisplay": "06 16 22 04 33",
+    "whatsapp": "",
+    "email": "info@sitefront.nl",
+    "priceRange": "",
+    "openingHours": [],
+    "specialHours": [],
+    "areaServed": [
+      "Nederland",
+      "Vlaanderen"
+    ],
+    "gbpUrl": "",
+    "reviewLink": "",
+    "gbpPrimaryCategory": "",
+    "sameAs": [],
+    "logo": "/logo/playerpath-logo-inkt.png",
+    "image": "/og.jpg",
+    "extra": {}
+  },
+  "services": [
+    {
+      "name": "Software voor keeperscholen",
+      "path": "/software-keeperschool/",
+      "summary": "Keeperspecifieke beoordelingen, online inschrijven, incasso en een spelerskaart die meegroeit.",
+      "keywords": [
+        "software keeperschool",
+        "keeperschool administratie",
+        "keeperstraining software"
+      ]
+    },
+    {
+      "name": "Software voor voetbalscholen",
+      "path": "/software-voetbalschool/",
+      "summary": "Online inschrijven, automatische incasso, rooster en aanwezigheid voor voetbalscholen.",
+      "keywords": [
+        "software voetbalschool",
+        "voetbalschool administratie",
+        "ledenadministratie voetbalschool"
+      ]
+    },
+    {
+      "name": "Spelervolgsysteem",
+      "path": "/spelervolgsysteem/",
+      "summary": "Rapporten in dertig seconden, beoordelingen per positie, doelen en een spelerskaart.",
+      "keywords": [
+        "spelervolgsysteem voetbal",
+        "spelervolgsysteem",
+        "spelers beoordelen voetbal app"
+      ]
+    },
+    {
+      "name": "Online inschrijven en incasso",
+      "path": "/inschrijven-en-incasso/",
+      "summary": "Online inschrijven, iDEAL en automatische incasso, facturen en herinneringen.",
+      "keywords": [
+        "online inschrijven voetbalschool",
+        "contributie innen automatische incasso",
+        "incasso sportschool software"
+      ]
+    },
+    {
+      "name": "Tarieven",
+      "path": "/tarieven/",
+      "summary": "Basis 59 euro per maand excl. btw; spelerskaarten en eigen huisstijl elk 15 euro, extra vestiging 25 euro.",
+      "keywords": [
+        "voetbalschool software prijs",
+        "kosten software voetbalschool"
+      ]
+    }
+  ],
+  "llmsPages": [
+    {
+      "name": "Over PlayerPath",
+      "path": "/over-ons/",
+      "summary": "Wie er achter PlayerPath zit."
+    },
+    {
+      "name": "Kennisbank",
+      "path": "/kennisbank/",
+      "summary": "Antwoorden voor eigenaren van voetbal- en keeperscholen."
+    }
+  ],
+  "ignorePaths": [
+    "/bedankt/",
+    "/menu-opties/"
+  ],
+  "gscProperty": "sc-domain:playerpath.nl",
+  "psiUrls": [
+    "/",
+    "/software-voetbalschool/",
+    "/tarieven/"
+  ],
+  "aiCrawlers": {
+    "training": "allow"
+  }
+}

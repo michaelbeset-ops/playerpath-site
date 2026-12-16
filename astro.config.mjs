@@ -5,6 +5,8 @@ import sitemap from '@astrojs/sitemap';
 
 // De site draait op zijn eigen domein, dus geen basispad meer.
 // Het bestand public/CNAME vertelt GitHub Pages welk domein dat is.
+const laatstGewijzigd = '2026-12-16';
+
 export default defineConfig({
   site: 'https://playerpath.nl',
 
@@ -13,8 +15,10 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (pagina) => !pagina.includes('/bedankt') && !pagina.includes('/menu-opties'),
-      // Zonder lastmod moet Google zelf gokken of er iets veranderd is.
-      serialize: (item) => ({ ...item, lastmod: new Date().toISOString() }),
+      // De datum waarop de inhoud echt voor het laatst veranderde. Een datum
+      // die bij elke build verspringt negeert Google; pas deze dus alleen aan
+      // als je een pagina inhoudelijk wijzigt.
+      serialize: (item) => ({ ...item, lastmod: laatstGewijzigd }),
     }),
   ],
 

@@ -1,0 +1,152 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "./Nav.astro";
+import PageHero from "./PageHero.astro";
+import FaqBlock from "./FaqBlock.astro";
+import RelatedPages from "./RelatedPages.astro";
+import TrialForm from "./TrialForm.astro";
+import Footer from "./Footer.astro";
+
+// Eén kennisbankartikel. Het antwoord staat bovenaan (in de intro), daarna
+// volgen de deelvragen als losse secties. Zo kan een zoeker, Google en een
+// AI-assistent het antwoord direct vinden en een sectie los citeren.
+export interface Sectie {
+  titel: string;
+  alineas: string[];
+  punten?: string[];
+  tabel?: { kop: string[]; rijen: string[][] };
+}
+
+interface Props {
+  title: string;
+  description: string;
+  kop: string;
+  kruimel: string;
+  antwoord: string;
+  datum: string; // JJJJ-MM-DD, alleen aanpassen als de inhoud echt verandert
+  secties: Sectie[];
+  vragen?: { v: string; a: string }[];
+  verder: { titel: string; tekst: string; href: string }[];
+}
+
+const { title, description, kop, kruimel, antwoord, datum, secties, vragen = [], verder } = Astro.props;
+
+const thuis = (Astro.site ?? new URL("https://playerpath.nl")).href.replace(/\/$/, "");
+const url = new URL(Astro.url.pathname, `${thuis}/`).href;
+const leesbaar = new Date(`${datum}T12:00:00`).toLocaleDateString("nl-NL", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${url}#artikel`,
+  headline: kop,
+  description,
+  inLanguage: "nl",
+  url,
+  mainEntityOfPage: url,
+  datePublished: datum,
+  dateModified: datum,
+  image: `${thuis}/og.jpg`,
+  author: {
+    "@type": "Person",
+    "@id": `${thuis}/over-ons/#michael`,
+    name: "Michael Beset",
+    url: `${thuis}/over-ons/`,
+  },
+  publisher: {
+    "@type": "Organization",
+    "@id": `${thuis}/#organisatie`,
+    name: "PlayerPath",
+    logo: { "@type": "ImageObject", url: `${thuis}/logo/playerpath-logo-inkt.png` },
+  },
+  about: { "@id": `${thuis}/#software` },
+};
+---
+
+<Layout title={title} description={description}>
+  <Nav />
+
+  <main id="hoofdinhoud">
+    <PageHero
+      kruimel={kruimel}
+      ouder={{ naam: "Kennisbank", href: "/kennisbank/" }}
+      eyebrow="Kennisbank"
+      title={kop}
+      intro={antwoord}
+      meta={`Door Michael Beset, maker van PlayerPath · ${leesbaar}`}
+    />
+
+    <article class="bg-white py-11 sm:py-20">
+      <div class="mx-auto max-w-3xl space-y-12 px-5 sm:space-y-16 sm:px-8">
+        {
+          secties.map((s) => (
+            <section>
+              <h2 class="text-balance text-2xl font-semibold leading-[1.15] tracking-[-0.025em] text-ink sm:text-[1.75rem]">
+                {s.titel}
+              </h2>
+              <div class="mt-4 space-y-4">
+                {s.alineas.map((a) => (
+                  <p class="text-pretty leading-relaxed text-body">{a}</p>
+                ))}
+              </div>
+              {s.punten && (
+                <ul class="mt-5 space-y-2.5">
+                  {s.punten.map((p) => (
+                    <li class="flex items-start gap-3 text-[15px] leading-relaxed text-body">
+                      <span class="mt-2 size-1.5 shrink-0 rounded-full bg-accent-deep" aria-hidden="true" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {s.tabel && (
+                <div class="mt-6 overflow-x-auto rounded-2xl border border-line">
+                  <table class={`w-full border-collapse text-left text-[15px] ${s.tabel.kop.length > 2 ? "min-w-[30rem]" : ""}`}>
+                    <thead class="bg-tint">
+                      <tr>
+                        {s.tabel.kop.map((k) => (
+                          <th scope="col" class="px-4 py-3 font-semibold text-ink">
+                            {k}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {s.tabel.rijen.map((rij) => (
+                        <tr class="border-t border-line">
+                          {rij.map((cel, i) =>
+                            i === 0 ? (
+                              <th scope="row" class="px-4 py-3 font-medium text-ink">
+                                {cel}
+                              </th>
+                            ) : (
+                              <td class="px-4 py-3 text-body">{cel}</td>
+                            ),
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          ))
+        }
+      </div>
+    </article>
+
+    {vragen.length > 0 && <FaqBlock titel="Veelgestelde vragen" vragen={vragen} />}
+
+    <RelatedPages items={verder} tint={vragen.length === 0} />
+
+    <TrialForm />
+  </main>
+
+  <Footer />
+</Layout>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />

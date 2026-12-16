@@ -1,0 +1,89 @@
+---
+import Artikel from "../../components/Artikel.astro";
+---
+
+<Artikel
+  title="Contributie innen met automatische incasso | PlayerPath"
+  description="Zo int een voetbal- of keeperschool contributie met automatische SEPA-incasso: machtiging, vooraankondiging, storno's en wat er in België anders is."
+  kop="Contributie innen met automatische incasso: zo regel je het"
+  kruimel="Contributie innen met incasso"
+  datum="2026-12-16"
+  antwoord="Met automatische incasso geeft een ouder één keer een machtiging af, waarna het lesgeld elke termijn vanzelf wordt afgeschreven. Je hebt daarvoor een betaalprovider nodig die SEPA-incasso aanbiedt, een machtiging per betaler en een vooraankondiging voor elke afschrijving. In PlayerPath loopt dat via Mollie en gaat het grootste deel automatisch."
+  secties={[
+    {
+      titel: "Waarom incasso beter werkt dan betaalverzoeken",
+      alineas: [
+        "Veel voetbalscholen sturen elke maand of elk blok een Tikkie of betaalverzoek, en vinken daarna af wie betaald heeft. Dat werkt bij twintig spelers. Bij zestig spelers ben je er elke maand uren mee bezig, en blijven er altijd een paar openstaan.",
+        "Bij automatische incasso draai je dat om. De ouder hoeft niets te doen, het geld komt op een vaste datum binnen, en jij hoeft alleen nog te kijken naar de enkele betaling die mislukt.",
+      ],
+    },
+    {
+      titel: "Wat je nodig hebt",
+      alineas: ["Voor automatische incasso heb je drie dingen nodig."],
+      punten: [
+        "Een betaalprovider of bank die SEPA-incasso voor je uitvoert. In PlayerPath is dat Mollie.",
+        "Een machtiging van elke ouder die via incasso betaalt. In PlayerPath geeft de ouder die af bij het online inschrijven.",
+        "Een vooraankondiging aan de ouder voordat er wordt afgeschreven, met het bedrag en de datum.",
+      ],
+    },
+    {
+      titel: "De vooraankondiging",
+      alineas: [
+        "Bij SEPA-incasso moet de betaler vooraf weten welk bedrag wanneer wordt afgeschreven. De standaardtermijn daarvoor is veertien dagen, tenzij je met de betaler een kortere termijn hebt afgesproken.",
+        "PlayerPath stuurt die aankondiging automatisch, minstens veertien dagen voor de afschrijving. Zo kan een ouder zorgen dat er geld op de rekening staat, en komen er minder storno's terug.",
+      ],
+    },
+    {
+      titel: "Wat als een incasso mislukt of wordt teruggeboekt?",
+      alineas: [
+        "Een incasso kan mislukken, bijvoorbeeld omdat er te weinig saldo is. Daarnaast mag een betaler een geautoriseerde incasso binnen acht weken laten terugboeken door zijn bank, zonder opgaaf van reden. Dat heet een storno.",
+        "In PlayerPath wordt een mislukte of teruggeboekte incasso herkend. De betaling komt weer als openstaand te staan, de ouder krijgt een herinnering en jij ziet het meteen op je dashboard.",
+      ],
+    },
+    {
+      titel: "Incasso in België",
+      alineas: [
+        "SEPA-incasso werkt in heel het eurogebied, dus ook met Belgische bankrekeningen. Een Vlaamse school kan ouders dus op dezelfde manier via doorlopende incasso laten betalen.",
+        "Voor eenmalige betalingen gebruiken Belgische ouders meestal Bancontact. PlayerPath ondersteunt voor eenmalig betalen nu iDEAL. Werk je vooral met Belgische ouders, dan is doorlopende incasso in PlayerPath de handigste route.",
+      ],
+    },
+    {
+      titel: "Zo zet je het op in PlayerPath",
+      alineas: [
+        "Je koppelt je school aan Mollie, maakt je aanbod aan en kiest per aanbod hoe ouders betalen: eenmalig, doorlopend per termijn, of een heel seizoen in termijnen. Daarna deel je je inschrijflink.",
+        "Schrijft een ouder zijn kind in, dan kiest hij het tarief en geeft hij de machtiging af. Keur jij de aanmelding goed, dan staan de speler, het ouderaccount, het abonnement en de eerste betaling in één klik klaar. Facturen, vooraankondigingen en herinneringen gaan daarna vanzelf.",
+      ],
+    },
+  ]}
+  vragen={[
+    {
+      v: "Kan een ouder een seizoen in termijnen betalen?",
+      a: "Ja. Een seizoen van 320 euro kun je bijvoorbeeld aanbieden als vier termijnen van 80 euro. Het soort aanbod en de manier van betalen staan in PlayerPath los van elkaar.",
+    },
+    {
+      v: "Hoe lang kan een ouder een incasso terugboeken?",
+      a: "Een geautoriseerde SEPA-incasso kan een betaler binnen acht weken na de afschrijving laten terugboeken. PlayerPath herkent zo'n storno en meldt hem aan je terug.",
+    },
+    {
+      v: "Wat kost een incasso?",
+      a: "Mollie rekent per transactie een bedrag dat afhangt van de betaalmethode. Die kosten staan los van het maandbedrag van PlayerPath.",
+    },
+  ]}
+  verder={[
+    {
+      titel: "Inschrijven en incasso",
+      tekst: "Van aanmelding tot betaald, zonder handwerk.",
+      href: "/inschrijven-en-incasso/",
+    },
+    {
+      titel: "Wat kost software voor een voetbalschool?",
+      tekst: "Prijsmodellen, verborgen kosten en een rekenvoorbeeld.",
+      href: "/kennisbank/wat-kost-software-voor-een-voetbalschool/",
+    },
+    {
+      titel: "Overstappen van Excel en WhatsApp",
+      tekst: "In vijf stappen naar één systeem.",
+      href: "/kennisbank/overstappen-van-excel-en-whatsapp/",
+    },
+  ]}
+/>

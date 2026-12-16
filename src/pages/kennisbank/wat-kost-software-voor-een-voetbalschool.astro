@@ -1,0 +1,98 @@
+---
+import Artikel from "../../components/Artikel.astro";
+import { basis, uitbreidingen } from "../../data/prijzen";
+
+const [kaarten, huisstijl, vestiging] = uitbreidingen;
+---
+
+<Artikel
+  title="Wat kost software voor een voetbalschool? | PlayerPath"
+  description="Wat betaal je voor software voor een voetbal- of keeperschool? De prijsmodellen, de verborgen kosten en een rekenvoorbeeld met PlayerPath."
+  kop="Wat kost software voor een voetbalschool?"
+  kruimel="Wat kost software"
+  datum="2026-12-16"
+  antwoord={`Software voor een voetbal- of keeperschool kost meestal een vast bedrag per maand, een bedrag per lid, of een combinatie met transactiekosten. PlayerPath kost ${basis.prijs} euro per maand exclusief btw voor de hele administratie, hoeveel spelers je ook hebt. Spelerskaarten zet je erbij voor ${kaarten.prijs} euro per maand.`}
+  secties={[
+    {
+      titel: "De drie manieren waarop software geld vraagt",
+      alineas: [
+        "Als je software voor je voetbalschool vergelijkt, kom je drie prijsmodellen tegen. Welk model het goedkoopst is, hangt vooral af van hoeveel spelers je hebt en hoe hard je groeit.",
+      ],
+      punten: [
+        "Prijs per lid of per speler: je betaalt per actieve speler per maand. Goedkoop als je klein bent, duur als je groeit.",
+        "Vast bedrag per maand: je betaalt hetzelfde, of je nu veertig of tweehonderd spelers hebt. Voorspelbaar en gunstig voor scholen die groeien.",
+        "Transactiekosten: veel pakketten rekenen per betaling een bedrag of percentage, bovenop of in plaats van een abonnement.",
+      ],
+    },
+    {
+      titel: "Wat PlayerPath kost",
+      alineas: [
+        `PlayerPath werkt met één vaste basis en losse uitbreidingen. De basis kost ${basis.prijs} euro per maand exclusief btw. Daarin zit alles wat je nodig hebt om je school te runnen: online inschrijven, iDEAL en automatische incasso, facturen en herinneringen, ledenbeheer, het rooster, aanwezigheid en mededelingen aan ouders.`,
+        "Er zijn geen kosten per speler, geen opstartkosten en geen jaarcontract. Je zegt maandelijks op.",
+      ],
+      tabel: {
+        kop: ["Onderdeel", "Prijs per maand, excl. btw"],
+        rijen: [
+          [basis.naam, `${basis.prijs} euro`],
+          [`Uitbreiding ${kaarten.naam.toLowerCase()}`, `${kaarten.prijs} euro`],
+          [`Uitbreiding ${huisstijl.naam.toLowerCase()}`, `${huisstijl.prijs} euro`],
+          [vestiging.naam, `${vestiging.prijs} euro per vestiging`],
+        ],
+      },
+    },
+    {
+      titel: "Rekenvoorbeeld voor een school met 80 spelers",
+      alineas: [
+        `Een keeperschool met 80 spelers die de basis en de spelerskaarten gebruikt, betaalt ${basis.prijs + kaarten.prijs} euro per maand exclusief btw. Groeit die school naar 160 spelers, dan blijft dat bedrag gelijk. Bij een prijs per speler zou de rekening in dezelfde situatie verdubbelen.`,
+        "Daar komen de kosten van de betaalprovider bij. Betalingen in PlayerPath lopen via Mollie, en Mollie rekent per transactie een bedrag dat afhangt van de betaalmethode. Die kosten staan los van het maandbedrag van PlayerPath.",
+      ],
+    },
+    {
+      titel: "Kosten waar je niet meteen aan denkt",
+      alineas: [
+        "De prijs op de website is zelden alles. Let bij het vergelijken ook op deze punten.",
+      ],
+      punten: [
+        "Opstartkosten of inrichtingskosten voordat je kunt beginnen.",
+        "Een minimale looptijd van een jaar of langer.",
+        "Losse modules die je pas later nodig blijkt te hebben, zoals incasso of een app voor ouders.",
+        "De tijd die het overzetten van je administratie kost. Bij PlayerPath zetten we je ledenlijst uit Excel of Google Sheets voor je over.",
+        "Wat je meekrijgt als je stopt. Een export van je eigen gegevens hoort er gewoon bij te zijn.",
+      ],
+    },
+    {
+      titel: "Wat het oplevert",
+      alineas: [
+        "Software kost geld, maar handwerk ook. In onze rekentool gaan we uit van ongeveer drie en een halve minuut per speler per maand voor het klaarzetten, versturen en afvinken van betalingen, en ongeveer negen minuten per keer dat je achter een betaling aan moet. Bij zestig spelers is dat al ruim drie uur per maand, nog voordat je één inschrijving hebt overgetypt.",
+        "Of software zich terugbetaalt, hangt dus vooral af van hoeveel tijd je nu kwijt bent aan inschrijvingen en betalingen. Op de homepage kun je dat met je eigen aantallen uitrekenen.",
+      ],
+    },
+  ]}
+  vragen={[
+    {
+      v: "Zijn de prijzen van PlayerPath inclusief btw?",
+      a: "Nee, alle bedragen zijn exclusief btw. Een voetbalschool is een onderneming en trekt de btw meestal af.",
+    },
+    {
+      v: "Betaal ik meer als mijn school groeit?",
+      a: `Nee. De basis kost ${basis.prijs} euro per maand, ongeacht het aantal spelers. Alleen een extra vestiging kost ${vestiging.prijs} euro per maand extra.`,
+    },
+    {
+      v: "Kan ik de spelerskaarten later toevoegen?",
+      a: "Ja. Je kunt starten met de basis en de spelerskaarten erbij zetten zodra je met rapporten wilt werken. Zet je ze weer uit, dan blijven je gegevens bewaard.",
+    },
+  ]}
+  verder={[
+    { titel: "Tarieven", tekst: "Alle prijzen en uitbreidingen op een rij.", href: "/tarieven/" },
+    {
+      titel: "Contributie innen met incasso",
+      tekst: "Zo regel je automatische incasso voor je voetbalschool.",
+      href: "/kennisbank/contributie-innen-met-automatische-incasso/",
+    },
+    {
+      titel: "Software voor voetbalscholen",
+      tekst: "Inschrijven, incasso, rooster en aanwezigheid op één plek.",
+      href: "/software-voetbalschool/",
+    },
+  ]}
+/>

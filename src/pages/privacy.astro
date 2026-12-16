@@ -1,0 +1,75 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import PageHero from "../components/PageHero.astro";
+import ContentBlock from "../components/ContentBlock.astro";
+import Footer from "../components/Footer.astro";
+
+// Privacyverklaring voor deze website (playerpath.nl). Afspraken over de
+// gegevens die scholen in de app zelf vastleggen staan in de
+// verwerkersovereenkomst met de school, niet hier.
+---
+
+<Layout
+  title="Privacyverklaring | PlayerPath"
+  description="Welke gegevens PlayerPath via deze website verzamelt, waarvoor we ze gebruiken en welke rechten je hebt. Geen tracking, geen advertentiecookies."
+>
+  <Nav />
+
+  <main id="hoofdinhoud">
+    <PageHero
+      kruimel="Privacyverklaring"
+      eyebrow="Privacy"
+      title="Privacyverklaring van playerpath.nl"
+      intro="Deze verklaring gaat over de website playerpath.nl. Je leest welke gegevens we via deze site verzamelen, waarom, en wat je rechten zijn."
+    />
+
+    <ContentBlock
+      eyebrow="Wie we zijn"
+      titel="Verantwoordelijke"
+      alineas={[
+        "PlayerPath is een product van Sitefront, gevestigd in Dordrecht en ingeschreven bij de KvK onder nummer 42057398. Sitefront is verantwoordelijk voor de verwerking van de gegevens die je via deze website achterlaat.",
+        "Vragen over je gegevens stel je via info@sitefront.nl of 06 16 22 04 33.",
+      ]}
+      tint
+    />
+
+    <ContentBlock
+      eyebrow="Wat we verzamelen"
+      titel="Alleen wat je zelf invult"
+      alineas={[
+        "Vraag je via het formulier een demo aan, dan ontvangen we je naam, de naam van je school, je e-mailadres, het aantal spelers en, als je dat invult, je toelichting. Het formulier wordt verstuurd via de dienst FormSubmit, die het bericht per e-mail aan ons doorstuurt.",
+        "We gebruiken deze gegevens alleen om contact met je op te nemen over PlayerPath en een demo te plannen. We verkopen ze niet en delen ze niet met anderen voor hun eigen doeleinden. We bewaren ze niet langer dan nodig is voor dat contact.",
+      ]}
+    />
+
+    <ContentBlock
+      eyebrow="Cookies en tracking"
+      titel="Geen tracking en geen advertentiecookies"
+      alineas={[
+        "Deze website gebruikt geen analytische cookies, geen advertentiecookies en geen trackers van derden. Lettertypen en afbeeldingen worden vanaf onze eigen server geladen.",
+      ]}
+      tint
+    />
+
+    <ContentBlock
+      eyebrow="Je rechten"
+      titel="Inzien, aanpassen of verwijderen"
+      alineas={[
+        "Je hebt het recht om je gegevens in te zien, te laten corrigeren of te laten verwijderen, en om bezwaar te maken tegen het gebruik ervan. Stuur daarvoor een mail naar info@sitefront.nl. We reageren binnen een maand.",
+        "Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens. Woon je in België, dan is dat de Gegevensbeschermingsautoriteit.",
+      ]}
+    />
+
+    <ContentBlock
+      eyebrow="De app"
+      titel="Gegevens in PlayerPath zelf"
+      alineas={[
+        "Gebruikt jouw school PlayerPath, dan legt de school gegevens van spelers en ouders vast in de app op app.playerpath.nl. Voor die gegevens is de school verantwoordelijk en verwerkt Sitefront ze in opdracht van de school. Een ouder ziet alleen zijn eigen kind, de gegevens worden niet aan derden verkocht en een school krijgt bij vertrek een export mee.",
+      ]}
+      tint
+    />
+  </main>
+
+  <Footer />
+</Layout>

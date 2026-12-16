@@ -11,9 +11,13 @@ interface Props {
   intro: string;
   punten?: string[];
   kruimel: string;
+  /** Optioneel tussenniveau in het kruimelpad, zoals de kennisbank boven een artikel. */
+  ouder?: { naam: string; href: string };
+  /** Regel onder de intro, bijvoorbeeld auteur en datum bij een artikel. */
+  meta?: string;
 }
 
-const { eyebrow, title, intro, punten = [], kruimel } = Astro.props;
+const { eyebrow, title, intro, punten = [], kruimel, ouder, meta } = Astro.props;
 
 const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
 const thuis = (Astro.site ?? new URL("https://playerpath.nl")).href.replace(/\/$/, "");
@@ -24,7 +28,8 @@ const kruimelSchema = {
   "@type": "BreadcrumbList",
   itemListElement: [
     { "@type": "ListItem", position: 1, name: "PlayerPath", item: `${thuis}/` },
-    { "@type": "ListItem", position: 2, name: kruimel, item: canoniek },
+    ...(ouder ? [{ "@type": "ListItem", position: 2, name: ouder.naam, item: `${thuis}${ouder.href}` }] : []),
+    { "@type": "ListItem", position: ouder ? 3 : 2, name: kruimel, item: canoniek },
   ],
 };
 ---
@@ -41,9 +46,17 @@ const kruimelSchema = {
   </div>
 
   <div class="mx-auto max-w-4xl px-5 sm:px-8">
-    <nav aria-label="Kruimelpad" class="text-[13px] text-white/45">
+    <nav aria-label="Kruimelpad" class="text-[13px] text-white/60">
       <a href={`${basis}/`} class="transition-colors hover:text-white">PlayerPath</a>
       <span class="mx-2 text-white/25">/</span>
+      {
+        ouder && (
+          <>
+            <a href={`${basis}${ouder.href}`} class="transition-colors hover:text-white">{ouder.naam}</a>
+            <span class="mx-2 text-white/25">/</span>
+          </>
+        )
+      }
       <span class="text-white/70">{kruimel}</span>
     </nav>
 
@@ -54,6 +67,7 @@ const kruimelSchema = {
       {title}
     </h1>
     <p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-white/65">{intro}</p>
+    {meta && <p class="mt-4 text-sm text-white/60">{meta}</p>}
 
     {
       punten.length > 0 && (

@@ -1,0 +1,33 @@
+# PlayerPath
+
+> PlayerPath is software voor keeperscholen en voetbalscholen in Nederland en Vlaanderen: online inschrijven, automatische incasso, rooster, aanwezigheid en een spelerskaart die meegroeit met elk rapport. Een product van Sitefront (Dordrecht, KvK 42057398), gemaakt door Michael Beset.
+
+## Prijzen (per maand, exclusief btw)
+
+- Basis: 59 euro. Online inschrijven, iDEAL en automatische incasso, facturen en herinneringen, ledenbeheer, rooster, aanwezigheid, mededelingen, exports. Geen kosten per speler, geen opstartkosten, maandelijks opzegbaar.
+- Uitbreiding spelerskaarten: 15 euro. Spelerskaart met levels en badges, rapport in dertig seconden, prestatie- of inzetkaart, doelen, tijdlijn voor ouders.
+- Uitbreiding eigen logo en kleuren: 15 euro. White label en eigen domein.
+- Extra vestiging: 25 euro per vestiging.
+
+## Producten en oplossingen
+
+- [Software voor voetbalscholen](https://playerpath.nl/software-voetbalschool/): inschrijven, incasso, rooster en aanwezigheid voor blokken, kampen, clinics en doorlopende trainingen.
+- [Software voor keeperscholen](https://playerpath.nl/software-keeperschool/): keeperspecifieke beoordelingen op reflexen, uitkomen, voetenwerk, 1-op-1, hoge ballen en communicatie.
+- [Spelervolgsysteem](https://playerpath.nl/spelervolgsysteem/): rapport in dertig seconden, doelen per speler, voortgang over seizoenen, geen ranglijsten.
+- [Online inschrijven en incasso](https://playerpath.nl/inschrijven-en-incasso/): één inschrijflink, iDEAL, SEPA-incasso via Mollie, storno's en herinneringen automatisch.
+- [Tarieven](https://playerpath.nl/tarieven/)
+- [Over PlayerPath](https://playerpath.nl/over-ons/)
+
+## Kennisbank
+
+- [Wat kost software voor een voetbalschool?](https://playerpath.nl/kennisbank/wat-kost-software-voor-een-voetbalschool/)
+- [Contributie innen met automatische incasso](https://playerpath.nl/kennisbank/contributie-innen-met-automatische-incasso/)
+- [Van Excel en WhatsApp naar één systeem](https://playerpath.nl/kennisbank/overstappen-van-excel-en-whatsapp/)
+- [Prestatiekaart of inzetkaart](https://playerpath.nl/kennisbank/prestatiekaart-of-inzetkaart/)
+- [Keepers beoordelen: de zes categorieën](https://playerpath.nl/kennisbank/keepers-beoordelen/)
+
+## Contact
+
+- E-mail: info@sitefront.nl
+- Telefoon: +31 6 16220433
+- Demo aanvragen: https://playerpath.nl/#proef-aanvragen

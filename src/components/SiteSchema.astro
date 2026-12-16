@@ -1,10 +1,20 @@
 ---
-// Gestructureerde gegevens voor Google: wie we zijn, wat het product is en
-// wat het kost. Hierdoor kan Google prijzen en bedrijfsgegevens tonen in de
-// zoekresultaten in plaats van alleen een blauwe link.
+import { basis, uitbreidingen } from "../data/prijzen";
+
+// Gestructureerde gegevens voor Google en AI-assistenten: wie we zijn, wat
+// het product is en wat het kost. Dezelfde omschrijving staat overal, zodat
+// PlayerPath op elke plek als één herkenbaar product terugkomt.
 //
-// Staat alleen op de homepage; op andere pagina's zou het dubbelop zijn.
+// Staat alleen op de homepage; andere pagina's verwijzen naar de @id's hier.
 const thuis = (Astro.site ?? new URL("https://playerpath.nl")).href.replace(/\/$/, "");
+
+const omschrijving =
+  "PlayerPath is software voor keeperscholen en voetbalscholen in Nederland en Vlaanderen: online inschrijven, automatische incasso, rooster, aanwezigheid en een spelerskaart die meegroeit met elk rapport.";
+
+const landen = [
+  { "@type": "Country", name: "Nederland" },
+  { "@type": "Country", name: "België" },
+];
 
 const schema = {
   "@context": "https://schema.org",
@@ -15,12 +25,25 @@ const schema = {
       name: "PlayerPath",
       url: `${thuis}/`,
       logo: `${thuis}/logo/playerpath-logo-inkt.png`,
+      image: `${thuis}/og.jpg`,
+      description: omschrijving,
       email: "info@sitefront.nl",
-      telephone: "+31643430003",
-      areaServed: { "@type": "Country", name: "Nederland" },
+      telephone: "+31616220433",
+      foundingDate: "2026",
+      founder: { "@id": `${thuis}/over-ons/#michael` },
+      areaServed: landen,
+      knowsAbout: [
+        "Software voor voetbalscholen",
+        "Software voor keeperscholen",
+        "Spelervolgsysteem",
+        "Online inschrijven",
+        "Automatische incasso",
+        "Keeperstraining",
+      ],
       address: {
         "@type": "PostalAddress",
         addressLocality: "Dordrecht",
+        addressRegion: "Zuid-Holland",
         addressCountry: "NL",
       },
       // PlayerPath wordt gemaakt en geleverd door Sitefront. Het KvK-nummer
@@ -40,17 +63,27 @@ const schema = {
           "@type": "ContactPoint",
           contactType: "sales",
           email: "info@sitefront.nl",
-          telephone: "+31643430003",
+          telephone: "+31616220433",
+          areaServed: ["NL", "BE"],
           availableLanguage: ["nl"],
         },
       ],
+    },
+    {
+      "@type": "Person",
+      "@id": `${thuis}/over-ons/#michael`,
+      name: "Michael Beset",
+      jobTitle: "Oprichter en ontwikkelaar",
+      worksFor: { "@id": `${thuis}/#organisatie` },
+      url: `${thuis}/over-ons/`,
     },
     {
       "@type": "WebSite",
       "@id": `${thuis}/#website`,
       url: `${thuis}/`,
       name: "PlayerPath",
-      inLanguage: "nl-NL",
+      description: omschrijving,
+      inLanguage: "nl",
       publisher: { "@id": `${thuis}/#organisatie` },
     },
     {
@@ -58,38 +91,31 @@ const schema = {
       "@id": `${thuis}/#software`,
       name: "PlayerPath",
       applicationCategory: "BusinessApplication",
-      applicationSubCategory: "Sportclub- en ledenadministratie",
+      applicationSubCategory: "Administratie en spelervolgsysteem voor voetbal- en keeperscholen",
       operatingSystem: "Web, iOS, Android",
-      inLanguage: "nl-NL",
+      inLanguage: "nl",
       url: `${thuis}/`,
-      description:
-        "Software voor keeperscholen en voetbalscholen: online inschrijven, automatische incasso, rooster, aanwezigheid en een spelerskaart die meegroeit met elk rapport.",
+      description: omschrijving,
       publisher: { "@id": `${thuis}/#organisatie` },
       offers: [
         {
           "@type": "Offer",
-          name: "Basic",
-          price: "79",
+          name: basis.naam,
+          price: String(basis.prijs),
           priceCurrency: "EUR",
           url: `${thuis}/tarieven/`,
-          description: "Inschrijvingen, betalingen, ledenbeheer, rooster en aanwezigheid.",
+          eligibleRegion: landen,
+          description: `Per maand, exclusief btw. ${basis.punten.join(", ")}.`,
         },
-        {
+        ...uitbreidingen.map((u) => ({
           "@type": "Offer",
-          name: "Pro",
-          price: "109",
+          name: `Uitbreiding ${u.naam.toLowerCase()}`,
+          price: String(u.prijs),
           priceCurrency: "EUR",
           url: `${thuis}/tarieven/`,
-          description: "Alles van Basic, plus spelerskaarten, beoordelingen en doelen.",
-        },
-        {
-          "@type": "Offer",
-          name: "Ultimate",
-          price: "239",
-          priceCurrency: "EUR",
-          url: `${thuis}/tarieven/`,
-          description: "Alles van Pro, plus white label, eigen domein en meerdere vestigingen.",
-        },
+          eligibleRegion: landen,
+          description: `${u.eenheid.charAt(0).toUpperCase()}${u.eenheid.slice(1)}, exclusief btw, bovenop de basis. ${u.omschrijving}`,
+        })),
       ],
     },
   ],

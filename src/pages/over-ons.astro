@@ -1,0 +1,117 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import PageHero from "../components/PageHero.astro";
+import ContentBlock from "../components/ContentBlock.astro";
+import Principles from "../components/Principles.astro";
+import RelatedPages from "../components/RelatedPages.astro";
+import TrialForm from "../components/TrialForm.astro";
+import Footer from "../components/Footer.astro";
+
+// Wie er achter PlayerPath zit. Voor bezoekers een reden om te vertrouwen,
+// en voor Google en AI-assistenten de plek waar product, bedrijf en maker
+// aan elkaar gekoppeld worden.
+const thuis = (Astro.site ?? new URL("https://playerpath.nl")).href.replace(/\/$/, "");
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${thuis}/over-ons/#pagina`,
+  url: `${thuis}/over-ons/`,
+  name: "Over PlayerPath",
+  inLanguage: "nl",
+  about: { "@id": `${thuis}/#organisatie` },
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${thuis}/over-ons/#michael`,
+    name: "Michael Beset",
+    jobTitle: "Oprichter en ontwikkelaar",
+    worksFor: { "@id": `${thuis}/#organisatie` },
+    affiliation: { "@type": "Organization", name: "Sitefront", url: "https://sitefront.nl" },
+    address: { "@type": "PostalAddress", addressLocality: "Dordrecht", addressCountry: "NL" },
+  },
+};
+---
+
+<Layout
+  title="Over PlayerPath: wie erachter zit | PlayerPath"
+  description="PlayerPath is gemaakt door Michael Beset van Sitefront in Dordrecht, samen met keeper- en voetbalscholen. Lees waarom en hoe we het bouwen."
+>
+  <Nav />
+
+  <main id="hoofdinhoud">
+    <PageHero
+      kruimel="Over ons"
+      eyebrow="Over PlayerPath"
+      title="Software gebouwd met voetbalscholen, niet ervoor bedacht"
+      intro="PlayerPath is gemaakt door Michael Beset van Sitefront, een softwarebedrijf uit Dordrecht. Het is gebouwd voor eigenaren van keeper- en voetbalscholen in Nederland en Vlaanderen, en het groeit mee met wat zij in de praktijk tegenkomen."
+      punten={[
+        "Gemaakt in Dordrecht door Sitefront",
+        "Voor keeper- en voetbalscholen in Nederland en Vlaanderen",
+        "Volledig Nederlandstalig",
+        "Direct contact met de maker",
+      ]}
+    />
+
+    <ContentBlock
+      eyebrow="Waarom PlayerPath bestaat"
+      titel="Voetbalscholen draaien op gereedschap dat niet voor hen gemaakt is"
+      alineas={[
+        "Een voetbalschool of keeperschool is geen vereniging en geen sportschool. Je verkoopt blokken, kampen, clinics en losse trainingen, je hebt trainers op verschillende locaties en ouders die willen weten hoe hun kind ervoor staat. In de praktijk gebeurt dat in Excel, WhatsApp-groepen, Tikkies en een mailbox vol aanmeldingen.",
+        "Clubsoftware is gebouwd voor verenigingen met leden en elftallen, sportschoolsoftware voor abonnementen en lesroosters. Geen van beide past goed op hoe een voetbalschool werkt. PlayerPath is daarom vanaf het begin gebouwd rond het aanbod, de betalingen en de ontwikkeling van spelers bij een voetbal- of keeperschool.",
+      ]}
+      tint
+    />
+
+    <ContentBlock
+      eyebrow="Wie erachter zit"
+      titel="Michael Beset en Sitefront"
+      alineas={[
+        "Michael Beset is de oprichter en ontwikkelaar van PlayerPath. Met zijn bedrijf Sitefront bouwt hij websites en software voor ondernemers, vanuit Dordrecht. PlayerPath is een product van Sitefront, ingeschreven bij de KvK onder nummer 42057398.",
+        "Omdat de maker zelf aan de telefoon zit, gaat een vraag of een verbeterpunt niet door drie afdelingen. Scholen die PlayerPath gebruiken, praten rechtstreeks met degene die het bouwt.",
+      ]}
+      kader={{
+        titel: "Contact",
+        tekst: "Mail naar info@sitefront.nl of bel 06 16 22 04 33. Liever eerst zien hoe het werkt? Plan onderaan deze pagina een demo met de groepen en tarieven van je eigen school.",
+      }}
+    />
+
+    <ContentBlock
+      eyebrow="Wat scholen ons leerden"
+      titel="Gebouwd op feedback uit de praktijk"
+      alineas={[
+        "PlayerPath is ontwikkeld in gesprekken met eigenaren van keeper- en voetbalscholen. Een voorbeeld: sommige scholen vonden cijfers op een spelerskaart te gevoelig voor jonge kinderen, omdat die elkaar gaan vergelijken. Daarom kiest een school nu zelf tussen een prestatiekaart met beoordelingen en een inzetkaart, waarop iedereen gelijk begint en punten verdient met aanwezigheid, hard werken en houding.",
+        "Zo gaat het met meer onderdelen. Het rapport kost dertig seconden omdat trainers geen avond aan formulieren besteden. En er is geen prijs per speler, omdat groeien niet duurder hoort te worden.",
+      ]}
+      tint
+    />
+
+    <Principles />
+
+    <RelatedPages
+      items={[
+        {
+          titel: "Software voor voetbalscholen",
+          tekst: "Inschrijven, incasso, rooster en aanwezigheid op één plek.",
+          href: "/software-voetbalschool/",
+        },
+        {
+          titel: "Software voor keeperscholen",
+          tekst: "Beoordelen op wat een keeper werkelijk doet.",
+          href: "/software-keeperschool/",
+        },
+        {
+          titel: "Kennisbank",
+          tekst: "Antwoorden op vragen die schooleigenaren ons het vaakst stellen.",
+          href: "/kennisbank/",
+        },
+      ]}
+    />
+
+    <TrialForm />
+  </main>
+
+  <Footer />
+</Layout>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />

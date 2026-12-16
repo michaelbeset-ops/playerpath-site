@@ -1,0 +1,98 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Nav from "../../components/Nav.astro";
+import PageHero from "../../components/PageHero.astro";
+import TrialForm from "../../components/TrialForm.astro";
+import Footer from "../../components/Footer.astro";
+
+// Overzicht van de kennisbank. Elk artikel beantwoordt één vraag die
+// eigenaren van voetbal- en keeperscholen stellen, in Google én aan AI.
+const artikelen = [
+  {
+    titel: "Wat kost software voor een voetbalschool?",
+    tekst: "De prijsmodellen, de kosten waar je niet meteen aan denkt en een rekenvoorbeeld.",
+    href: "/kennisbank/wat-kost-software-voor-een-voetbalschool/",
+  },
+  {
+    titel: "Contributie innen met automatische incasso",
+    tekst: "Machtiging, vooraankondiging, storno's en wat er in België anders is.",
+    href: "/kennisbank/contributie-innen-met-automatische-incasso/",
+  },
+  {
+    titel: "Van Excel en WhatsApp naar één systeem",
+    tekst: "Overstappen in vijf stappen, zonder alles over te typen.",
+    href: "/kennisbank/overstappen-van-excel-en-whatsapp/",
+  },
+  {
+    titel: "Prestatiekaart of inzetkaart?",
+    tekst: "Spelers volgen zonder ranglijst en zonder dat kinderen gaan vergelijken.",
+    href: "/kennisbank/prestatiekaart-of-inzetkaart/",
+  },
+  {
+    titel: "Keepers beoordelen: de zes categorieën",
+    tekst: "Reflexen, uitkomen, voetenwerk, 1-op-1, hoge ballen en communicatie.",
+    href: "/kennisbank/keepers-beoordelen/",
+  },
+];
+
+const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
+const thuis = (Astro.site ?? new URL("https://playerpath.nl")).href.replace(/\/$/, "");
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${thuis}/kennisbank/#pagina`,
+  url: `${thuis}/kennisbank/`,
+  name: "Kennisbank voor voetbal- en keeperscholen",
+  inLanguage: "nl",
+  publisher: { "@id": `${thuis}/#organisatie` },
+  hasPart: artikelen.map((a) => ({
+    "@type": "WebPage",
+    name: a.titel,
+    url: `${thuis}${a.href}`,
+    datePublished: "2026-12-16",
+    author: { "@id": `${thuis}/over-ons/#michael` },
+  })),
+};
+---
+
+<Layout
+  title="Kennisbank voor voetbal- en keeperscholen | PlayerPath"
+  description="Praktische antwoorden voor eigenaren van voetbal- en keeperscholen: kosten van software, incasso, overstappen van Excel en spelers beoordelen."
+>
+  <Nav />
+
+  <main id="hoofdinhoud">
+    <PageHero
+      kruimel="Kennisbank"
+      eyebrow="Kennisbank"
+      title="Antwoorden voor eigenaren van voetbal- en keeperscholen"
+      intro="Over inschrijven, betalen, spelers volgen en overstappen naar één systeem. Geschreven op basis van de vragen die schooleigenaren ons stellen."
+    />
+
+    <section class="bg-white py-11 sm:py-20">
+      <div class="mx-auto grid max-w-6xl gap-4 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
+        {
+          artikelen.map((a) => (
+            <a
+              href={`${basis}${a.href}`}
+              class="group flex flex-col rounded-2xl border border-line bg-white p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-lg hover:shadow-ink/5"
+            >
+              <h2 class="text-[17px] font-semibold leading-snug tracking-tight text-ink">{a.titel}</h2>
+              <p class="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{a.tekst}</p>
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent-deep">
+                Lezen
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <TrialForm />
+  </main>
+
+  <Footer />
+</Layout>
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} is:inline />
