@@ -189,11 +189,22 @@ const actief = (href: string) => huidig === href.replace(/\/$/, "");
   }
 
   if (knop && paneel) {
-    knop.addEventListener("click", () => {
-      const openen = paneel.hidden;
+    const zet = (openen: boolean) => {
       paneel.hidden = !openen;
       knop.setAttribute("aria-expanded", String(openen));
       knop.querySelector(".sr-only")!.textContent = openen ? "Menu sluiten" : "Menu openen";
+    };
+    knop.addEventListener("click", () => zet(paneel.hidden));
+    // Escape sluit het menu en zet de focus terug op de knop.
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !paneel.hidden) {
+        zet(false);
+        knop.focus();
+      }
+    });
+    // Een link naar een anker op dezelfde pagina: menu dicht na de klik.
+    paneel.addEventListener("click", (e) => {
+      if ((e.target as HTMLElement).closest("a")) zet(false);
     });
   }
 </script>
