@@ -1,4 +1,5 @@
 ---
+import betalingenMobiel from "../assets/uitsnedes/betalingen.png";
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import PageHero from "../components/PageHero.astro";
@@ -86,7 +87,7 @@ const vragen = [
       ]}
       flip
     >
-      <Screen name="betalingen" alt="Het betalingenoverzicht in PlayerPath">
+      <Screen name="betalingen" mobiel={betalingenMobiel} alt="Het betalingenoverzicht in PlayerPath">
         <VisualBetalingen />
       </Screen>
     </FeatureBlock>

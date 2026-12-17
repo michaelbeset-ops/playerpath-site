@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import Sectie from "../Sectie.astro";
 import ontwikkeling from "../../assets/uitsnedes/ontwikkeling.png";
+import ontwikkelingMobiel from "../../assets/uitsnedes/ontwikkeling-mobiel.png";
 
 // Spelers volgen hoort bij het systeem zelf: trainers vullen een rapport in,
 // PlayerPath houdt de ontwikkeling bij. De spelerskaart is een uitbreiding en
@@ -38,7 +39,14 @@ const punten = [
         alt="Het overzicht Ontwikkeling in PlayerPath: welke spelers een actueel rapport hebben, de grootste stijgers en wie het langst geen rapport kreeg"
         widths={[480, 760, 1100]}
         sizes="(min-width: 1024px) 640px, 92vw"
-        class="h-auto w-full rounded-[1.25rem]"
+        class="hidden h-auto w-full rounded-[1.25rem] sm:block"
+      />
+      <Image
+        src={ontwikkelingMobiel}
+        alt="Het overzicht Ontwikkeling in PlayerPath: welke spelers een actueel rapport hebben, de grootste stijgers en wie het langst geen rapport kreeg"
+        widths={[360, 705]}
+        sizes="92vw"
+        class="h-auto w-full rounded-[1.25rem] sm:hidden"
       />
     </div>
 

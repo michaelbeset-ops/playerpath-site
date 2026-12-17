@@ -1,4 +1,5 @@
 ---
+import roosterMobiel from "../assets/uitsnedes/rooster.png";
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import PageHero from "../components/PageHero.astro";
@@ -85,7 +86,7 @@ const vragen = [
         "Aanwezigheid afvinken naast het veld",
       ]}
     >
-      <Screen name="trainingen" alt="Het trainingsrooster van een voetbalschool in PlayerPath">
+      <Screen name="trainingen" mobiel={roosterMobiel} alt="Het trainingsrooster van een voetbalschool in PlayerPath">
         <VisualPlanning />
       </Screen>
     </FeatureBlock>
