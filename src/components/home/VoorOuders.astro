@@ -1,17 +1,18 @@
 ---
 import { Image } from "astro:assets";
 import Sectie from "../Sectie.astro";
-import inschrijven from "../../assets/screens/inschrijven-mobiel.png";
+import training from "../../assets/sfeer/jeugdtraining.jpg";
 import facturen from "../../assets/screens/facturen-mobiel.png";
 
-// Wat een ouder op de telefoon ziet. Twee echte schermen, recht in een kader,
-// met daarnaast wat ze ermee doen.
+// Waar ouders het voor doen, en wat ze op hun telefoon zien.
+// Foto: Quilia via Unsplash (Unsplash License), unsplash.com/photos/AvcBDbR-LWc.
 const schermen = [
   {
-    beeld: inschrijven,
-    alt: "Het inschrijfformulier van een voetbalschool op een telefoon",
-    titel: "Inschrijven en afrekenen",
-    tekst: "Zonder een app te installeren. Kiezen, invullen en betalen in één keer.",
+    beeld: training,
+    foto: true,
+    alt: "Kinderen die op een grasveld om de bal strijden, met een doel op de achtergrond",
+    titel: "Inschrijven zonder app",
+    tekst: "Via jouw link kiezen ze een groep, vullen ze de gegevens in en betalen ze in één keer.",
   },
   {
     beeld: facturen,
@@ -33,6 +34,11 @@ const schermen = [
     {
       schermen.map((s) => (
         <li class="w-[84%] shrink-0 snap-start sm:w-auto">
+          {s.foto ? (
+            <div class="aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-inkt sm:aspect-[5/4]">
+              <Image src={s.beeld} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 640px) 600px, 84vw" class="h-full w-full object-cover object-[50%_70%]" />
+            </div>
+          ) : (
           <div class="flex aspect-[4/5] justify-center overflow-hidden rounded-[1.5rem] bg-inkt px-6 pt-8 sm:aspect-[5/4] sm:pt-12">
             <Image
               src={s.beeld}
@@ -42,6 +48,7 @@ const schermen = [
               class="h-auto w-[76%] max-w-[18rem] sm:w-[56%] self-start rounded-t-[1.5rem]"
             />
           </div>
+          )}
           <h3 class="kop mt-6 text-[1.6rem] leading-tight text-zwart">{s.titel}</h3>
           <p class="mt-2 max-w-md text-[16px] leading-relaxed text-grijs">{s.tekst}</p>
         </li>
