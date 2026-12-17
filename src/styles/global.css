@@ -34,10 +34,15 @@
      knoppen en één accent per sectie. De oude tokens hierboven blijven tot
      alle secties over zijn, anders breken de subpagina's halverwege. */
   --color-papier: #ffffff;
-  --color-band: #f3f4f2;
-  --color-zwart: #121614;
-  --color-grijs: #5b625e;
-  --color-rand: #e2e5e1;
+  /* Kleuren uit het logo: inktblauw, wit en groen. */
+  --color-band: #f2f4f7;
+  --color-zwart: #0b1220;
+  --color-inkt: #0b1220;
+  --color-inkt-vlak: #141d2f;
+  --color-inkt-rand: #243149;
+  --color-grijs: #556173;
+  --color-rand: #e1e6ed;
+  --color-groen-logo: #16a34a;
   --color-groen: #22c55e;
   --color-groen-hover: #1fb455;
   /* Groen voor kleine tekst op wit: #22c55e haalt daar geen 4.5:1. */

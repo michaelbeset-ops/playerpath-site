@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import NavZwevend from "../components/NavZwevend.astro";
 import HeroFoto from "../components/HeroFoto.astro";
 import WatHetRegelt from "../components/home/WatHetRegelt.astro";
-import Spelerskaart from "../components/home/Spelerskaart.astro";
+import Rapporten from "../components/home/Rapporten.astro";
 import VoorOuders from "../components/home/VoorOuders.astro";
 import Prijs from "../components/home/Prijs.astro";
 import ZoStartJe from "../components/home/ZoStartJe.astro";
@@ -11,24 +11,26 @@ import DemoAanvragen from "../components/home/DemoAanvragen.astro";
 import Footer from "../components/Footer.astro";
 import SiteSchema from "../components/SiteSchema.astro";
 
-// Zeven secties, niet meer. Wat hier vroeger extra stond, staat nu op
+// Zeven secties, niet meer, in de volgorde waarin een bezoeker het wil weten:
+// wat het doet, wat het bijzonder maakt, wat ouders zien, hoe je start, wat
+// het kost, en dan aanvragen. Wat hier vroeger extra stond, staat nu op
 // /tarieven/ (functielijst, rekentool, vragen) en /software-voetbalschool/
 // (het aanbod dat je verkoopt).
 ---
 
 <Layout
   title="PlayerPath, software voor keeper- en voetbalscholen"
-  description="Software voor keeper- en voetbalscholen: online inschrijven, automatische incasso, rooster en een spelerskaart die meegroeit. Vanaf 55 euro per maand."
+  description="Software voor keeper- en voetbalscholen: online inschrijven, automatische incasso, rooster en spelersrapporten. Vanaf 55 euro per maand."
 >
   <NavZwevend />
 
   <main id="hoofdinhoud">
     <HeroFoto />
     <WatHetRegelt />
-    <Spelerskaart />
+    <Rapporten />
     <VoorOuders />
-    <Prijs />
     <ZoStartJe />
+    <Prijs />
     <DemoAanvragen />
   </main>
 

@@ -24,29 +24,29 @@ const veld =
   label="Demo aanvragen"
   titel="Zie PlayerPath met jouw school erin."
   tekst="Laat je gegevens achter. We plannen een demo waarin je ziet hoe jouw groepen, tarieven en spelers er straks uitzien."
-  band
+  toon="donker"
 >
   <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
     <div class="lg:pt-2">
-      <ol class="border-t border-rand">
+      <ol class="border-t border-inkt-rand">
         {
           verwachting.map((punt, i) => (
-            <li class="flex gap-4 border-b border-rand py-4 text-[16px] text-zwart">
-              <span class="kop w-6 shrink-0 text-grijs">{i + 1}</span>
+            <li class="flex gap-4 border-b border-inkt-rand py-5 text-[16px] text-white">
+              <span class="kop w-7 shrink-0 text-groen">{String(i + 1).padStart(2, "0")}</span>
               {punt}
             </li>
           ))
         }
       </ol>
-      <p class="mt-6 text-[15px] leading-relaxed text-grijs">
+      <p class="mt-7 text-[15px] leading-relaxed text-white/65">
         Liever direct contact? Mail{" "}
-        <a href="mailto:info@sitefront.nl" class="font-semibold text-zwart underline decoration-rand underline-offset-4 hover:decoration-zwart">info@sitefront.nl</a>{" "}
+        <a href="mailto:info@sitefront.nl" class="font-semibold text-white underline decoration-groen underline-offset-4 hover:text-groen">info@sitefront.nl</a>{" "}
         of bel{" "}
-        <a href="tel:+31616220433" class="whitespace-nowrap font-semibold text-zwart underline decoration-rand underline-offset-4 hover:decoration-zwart">06 16 22 04 33</a>.
+        <a href="tel:+31616220433" class="whitespace-nowrap font-semibold text-white underline decoration-groen underline-offset-4 hover:text-groen">06 16 22 04 33</a>.
       </p>
     </div>
 
-    <form id="demoformulier" class="rounded-[1.5rem] border border-rand bg-papier p-6 sm:p-9" action={endpoint} method="POST">
+    <form id="demoformulier" class="rounded-[1.75rem] bg-papier p-6 sm:p-10" action={endpoint} method="POST">
       <!-- Instellingen voor FormSubmit; de bezoeker ziet hier niets van. -->
       <input type="hidden" name="_subject" value="Nieuwe demo-aanvraag via playerpath.nl" />
       <input type="hidden" name="_template" value="table" />

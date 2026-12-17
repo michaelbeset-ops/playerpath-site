@@ -1,35 +1,42 @@
 ---
-// Elke sectie op de homepage heeft dezelfde opbouw, naar voorbeeld van
-// zbnridderkerk.nl: klein label, kop links, korte alinea rechts, daaronder
-// de inhoud. Het groene streepje voor het label is het ene accent per sectie.
+// Elke sectie op de homepage heeft dezelfde opbouw: klein label, kop links,
+// korte alinea rechts, daaronder de inhoud. Het groene streepje voor het
+// label is het ene accent per sectie.
+//
+// Drie tinten, uit het logo: wit, lichtgrijs en inktblauw.
 interface Props {
   id: string;
   label: string;
   titel: string;
   tekst: string;
-  /** Lichtgrijze band in plaats van wit. */
+  toon?: "wit" | "band" | "donker";
+  /** Oude naam voor toon="band", blijft werken. */
   band?: boolean;
 }
 
 const { id, label, titel, tekst, band = false } = Astro.props;
+const toon = Astro.props.toon ?? (band ? "band" : "wit");
+const donker = toon === "donker";
+
+const achtergrond = { wit: "bg-papier", band: "bg-band", donker: "bg-inkt" }[toon];
 ---
 
-<section id={id} class={`${band ? "bg-band" : "bg-papier"} py-16 sm:py-24 lg:py-28`}>
+<section id={id} class={`${achtergrond} py-20 sm:py-28 lg:py-32`} data-toon={toon}>
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <div class="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16">
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-20">
       <div>
-        <p class="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-zwart">
-          <span class="h-0.5 w-6 rounded-full bg-groen" aria-hidden="true"></span>
+        <p class={`flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] ${donker ? "text-white/75" : "text-zwart"}`}>
+          <span class="h-0.5 w-7 rounded-full bg-groen" aria-hidden="true"></span>
           {label}
         </p>
-        <h2 class="kop mt-4 text-balance text-[2.15rem] leading-[1] text-zwart sm:text-5xl lg:text-[3.4rem]">
+        <h2 class={`kop mt-5 text-balance text-[2.3rem] leading-[0.98] sm:text-[3.4rem] lg:text-[4rem] ${donker ? "text-white" : "text-zwart"}`}>
           {titel}
         </h2>
       </div>
-      <p class="max-w-md text-pretty text-[17px] leading-relaxed text-grijs lg:pb-1.5">{tekst}</p>
+      <p class={`max-w-md text-pretty text-[17px] leading-relaxed lg:pb-2 ${donker ? "text-white/70" : "text-grijs"}`}>{tekst}</p>
     </div>
 
-    <div class="mt-10 sm:mt-14">
+    <div class="mt-12 sm:mt-16 lg:mt-20">
       <slot />
     </div>
   </div>

@@ -24,29 +24,29 @@ const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
   band
 >
   <div class="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-6">
-    <div class="rounded-[1.5rem] border border-rand bg-papier p-6 sm:p-9">
-      <h3 class="kop text-[1.45rem] leading-tight text-zwart">{pakket.naam}</h3>
-      <p class="mt-2 text-[16px] text-grijs">{pakket.omschrijving}</p>
+    <div class="rounded-[1.75rem] bg-inkt p-7 text-white sm:p-10">
+      <h3 class="kop text-[1.6rem] leading-tight text-white">{pakket.naam}</h3>
+      <p class="mt-2 text-[16px] text-white/65">{pakket.omschrijving}</p>
 
       <p class="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span class="kop text-[3.6rem] leading-none text-zwart sm:text-[4.2rem]">&euro; {pakket.prijs}</span>
-        <span class="text-[15px] text-grijs">per maand, excl. btw</span>
+        <span class="kop text-[4rem] leading-none text-white sm:text-[5rem]">&euro; {pakket.prijs}</span>
+        <span class="text-[15px] text-white/65">per maand, excl. btw</span>
       </p>
 
-      <ul class="mt-8 grid border-t border-rand text-[15px] text-zwart sm:grid-cols-2 sm:gap-x-8">
-        {pakket.punten.map((punt) => <li class="border-b border-rand py-3">{punt}</li>)}
+      <ul class="mt-9 grid border-t border-inkt-rand text-[15px] text-white/90 sm:grid-cols-2 sm:gap-x-8">
+        {pakket.punten.map((punt) => <li class="border-b border-inkt-rand py-3.5">{punt}</li>)}
       </ul>
 
       <a
         href={`${basis}/#proef-aanvragen`}
-        class="mt-8 inline-flex h-[3.25rem] items-center justify-center rounded-full bg-groen px-7 text-[16px] font-semibold text-zwart transition-colors hover:bg-groen-hover"
+        class="mt-9 inline-flex h-[3.25rem] items-center justify-center rounded-full bg-groen px-7 text-[16px] font-semibold text-zwart transition-colors hover:bg-groen-hover"
       >
         Plan een demo
       </a>
     </div>
 
-    <div class="rounded-[1.5rem] border border-rand bg-papier p-6 sm:p-9">
-      <h3 class="kop text-[1.45rem] leading-tight text-zwart">Uitbreidingen</h3>
+    <div class="rounded-[1.75rem] border border-rand bg-papier p-7 sm:p-10">
+      <h3 class="kop text-[1.6rem] leading-tight text-zwart">Uitbreidingen</h3>
       <p class="mt-2 text-[16px] text-grijs">Zet ze erbij wanneer je eraan toe bent, en weer uit als je ze niet meer nodig hebt.</p>
 
       <ul class="mt-7 border-t border-rand">
