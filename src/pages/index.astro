@@ -1,112 +1,35 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Nav from "../components/Nav.astro";
-import Hero from "../components/Hero.astro";
-import Problem from "../components/Problem.astro";
-import FeatureBlock from "../components/FeatureBlock.astro";
-import Screen from "../components/Screen.astro";
-import VisualPlanning from "../components/VisualPlanning.astro";
-import VisualBetalingen from "../components/VisualBetalingen.astro";
-import PlayerCardShowcase from "../components/PlayerCardShowcase.astro";
-import MobileShowcase from "../components/MobileShowcase.astro";
-import Offerings from "../components/Offerings.astro";
-import AllFeatures from "../components/AllFeatures.astro";
-import TimeCalculator from "../components/TimeCalculator.astro";
-import Pricing from "../components/Pricing.astro";
-import Principles from "../components/Principles.astro";
-import HowItWorks from "../components/HowItWorks.astro";
-import TrialForm from "../components/TrialForm.astro";
-import Faq from "../components/Faq.astro";
+import NavZwevend from "../components/NavZwevend.astro";
+import HeroFoto from "../components/HeroFoto.astro";
+import WatHetRegelt from "../components/home/WatHetRegelt.astro";
+import Spelerskaart from "../components/home/Spelerskaart.astro";
+import VoorOuders from "../components/home/VoorOuders.astro";
+import Prijs from "../components/home/Prijs.astro";
+import ZoStartJe from "../components/home/ZoStartJe.astro";
+import DemoAanvragen from "../components/home/DemoAanvragen.astro";
 import Footer from "../components/Footer.astro";
 import SiteSchema from "../components/SiteSchema.astro";
-import RelatedPages from "../components/RelatedPages.astro";
 
-// De volgorde vertelt een verhaal:
-// 1. het probleem herkennen
-// 2. zien hoe PlayerPath het oplost, met de spelerskaart als hoogtepunt
-// 3. alles wat erin zit
-// 4. uitrekenen wat het oplevert, en dan pas de prijs
-// 5. vertrouwen: waar we voor staan en hoe snel je live bent
-// 6. aanvragen, en de laatste twijfels wegnemen
+// Zeven secties, niet meer. Wat hier vroeger extra stond, staat nu op
+// /tarieven/ (functielijst, rekentool, vragen) en /software-voetbalschool/
+// (het aanbod dat je verkoopt).
 ---
 
 <Layout
   title="PlayerPath, software voor keeper- en voetbalscholen"
-  description="Software voor keeper- en voetbalscholen: online inschrijven, automatische incasso, rooster en een spelerskaart die meegroeit. Vanaf 59 euro per maand."
+  description="Software voor keeper- en voetbalscholen: online inschrijven, automatische incasso, rooster en een spelerskaart die meegroeit. Vanaf 55 euro per maand."
 >
-  <Nav />
+  <NavZwevend />
 
   <main id="hoofdinhoud">
-    <Hero />
-    <Problem />
-
-    <FeatureBlock
-      id="planning"
-      eyebrow="Inschrijven en plannen"
-      title="Inschrijven zonder één mail heen en weer"
-      text="Ouders schrijven hun kind in via jouw eigen link en kiezen zelf het tarief. Jij keurt goed, en in één klik staan de speler, het ouderaccount en het abonnement klaar."
-      punten={[
-        "Eén inschrijflink, gemaakt voor de telefoon",
-        "Aanmeldingen komen in een inbox die jij goedkeurt",
-        "Eén rooster dat trainers en ouders allebei zien",
-        "Aanwezigheid afvinken naast het veld, ouders melden zelf af",
-      ]}
-      tint
-    >
-      <Screen name="trainingen" alt="Het trainingsrooster in PlayerPath">
-        <VisualPlanning />
-      </Screen>
-    </FeatureBlock>
-
-    <FeatureBlock
-      id="betalingen"
-      eyebrow="Betalingen"
-      title="Het geld komt vanzelf binnen"
-      text="Betalingen lopen via Mollie. De incasso draait elke maand automatisch, facturen en herinneringen gaan vanzelf de deur uit, en je ziet per speler wat binnen is en wat openstaat."
-      punten={[
-        "iDEAL voor eenmalig, doorlopende incasso met machtiging",
-        "Een heel seizoen in termijnen betalen",
-        "Herinneringen gaan vanzelf, jij zit er niet achteraan",
-        "Storno's worden herkend en aan je teruggemeld",
-      ]}
-      flip
-    >
-      <Screen name="betalingen" alt="Het betalingenoverzicht in PlayerPath">
-        <VisualBetalingen />
-      </Screen>
-    </FeatureBlock>
-
-    <MobileShowcase />
-    <PlayerCardShowcase />
-    <Offerings />
-    <AllFeatures />
-    <TimeCalculator />
-    <Pricing />
-    <Principles />
-    <HowItWorks />
-    <RelatedPages
-      titel="Meer over PlayerPath"
-      items={[
-        {
-          titel: "Software voor voetbalscholen",
-          tekst: "Waarom clubsoftware zelden past bij een school die blokken en clinics verkoopt.",
-          href: "/software-voetbalschool/",
-        },
-        {
-          titel: "Software voor keeperscholen",
-          tekst: "Beoordelen op reflexen, uitkomen en communicatie in plaats van dribbels.",
-          href: "/software-keeperschool/",
-        },
-        {
-          titel: "Spelervolgsysteem",
-          tekst: "Een rapport in dertig seconden, en een kaart die seizoen na seizoen meegroeit.",
-          href: "/spelervolgsysteem/",
-        },
-      ]}
-    />
-
-    <TrialForm />
-    <Faq />
+    <HeroFoto />
+    <WatHetRegelt />
+    <Spelerskaart />
+    <VoorOuders />
+    <Prijs />
+    <ZoStartJe />
+    <DemoAanvragen />
   </main>
 
   <Footer />

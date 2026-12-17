@@ -22,6 +22,9 @@ export default defineConfig({
     }),
   ],
 
+  // CSS in de pagina zelf: één verzoek minder voordat de hero kan tekenen.
+  build: { inlineStylesheets: 'always' },
+
   vite: {
     plugins: [tailwindcss()],
   },

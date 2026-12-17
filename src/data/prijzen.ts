@@ -1,11 +1,12 @@
-// Prijzen van PlayerPath, excl. btw. Vastgelegd door Michael op 16-12-2026:
+// Prijzen van PlayerPath, excl. btw. Basis naar 55 euro op 17-12-2026;
+// uitbreidingen ongewijzigd sinds 16-12-2026:
 // één basispakket plus losse uitbreidingen.
 // Alles wat een prijs toont (tarieven, vragen, gegevens voor Google) leest
 // van hier, zodat een prijswijziging maar op één plek hoeft.
 
 export const basis = {
   naam: "PlayerPath Basis",
-  prijs: 59,
+  prijs: 55,
   omschrijving: "Alles om je school te runnen, zonder Excel en losse appjes.",
   punten: [
     "Online inschrijven met je eigen link",

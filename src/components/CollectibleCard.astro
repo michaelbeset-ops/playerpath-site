@@ -1,5 +1,4 @@
 ---
-import "@fontsource-variable/inter";
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
@@ -183,7 +182,7 @@ const icoon = (naam: string) => ICONS[naam] ?? ICONS.trophy;
   const stil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!stil) {
-    document.querySelectorAll<HTMLElement>(".pp-wrap").forEach((el) => {
+    document.querySelectorAll<HTMLElement>(".pp-wrap:not(.pp-recht)").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         if (e.pointerType !== "mouse") return;
         const r = el.getBoundingClientRect();
@@ -206,6 +205,10 @@ const icoon = (naam: string) => ICONS[naam] ?? ICONS.trophy;
 
 <style is:global>
 
+/* Rechte kaart voor de homepage: geen kanteling, geen gloed, een lage schaduw. */
+.pp-wrap.pp-recht { filter: drop-shadow(0 16px 24px rgba(18, 22, 20, 0.18)) !important; }
+.pp-wrap.pp-recht .pp-frame-licht { display: none; }
+
 .pp-wrap, .pp-wrap *, .pp-wrap *::before, .pp-wrap *::after { box-sizing: border-box; }
 .pp-wrap p, .pp-wrap ul { margin: 0; }
 .pp-wrap ul { padding: 0; list-style: none; }
@@ -216,7 +219,7 @@ const icoon = (naam: string) => ICONS[naam] ?? ICONS.trophy;
 .pp-wrap {
     --u: var(--kaart-u, 1rem);
     font-size: var(--u);
-    font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'DM Sans Variable', ui-sans-serif, sans-serif;
     --pp-facet: calc(var(--u) * 1);
     --pp-rand: calc(var(--u) * 0.4);
     --pp-surface-1: #131c30;

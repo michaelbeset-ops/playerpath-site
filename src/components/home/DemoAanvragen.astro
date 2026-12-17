@@ -1,0 +1,132 @@
+---
+import Sectie from "../Sectie.astro";
+
+// Waar de aanvragen heen gaan. We versturen via FormSubmit: geen account
+// nodig, het adres is bij de eerste aanvraag eenmalig bevestigd.
+const ontvanger = "michael.beset@gmail.com";
+const endpoint = `https://formsubmit.co/${ontvanger}`;
+
+const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
+const bedankt = new URL(`${basis}/bedankt/`, Astro.site ?? "http://localhost:4321").href;
+
+const verwachting = [
+  "Een demo met jouw eigen groepen en tarieven",
+  "Geen opstartkosten, maandelijks opzegbaar",
+  "Hulp bij het overzetten van je administratie",
+];
+
+const veld =
+  "mt-1.5 w-full rounded-xl border border-rand bg-papier px-4 py-3 text-[16px] text-zwart placeholder:text-grijs/60 focus:border-zwart focus:outline-none";
+---
+
+<Sectie
+  id="proef-aanvragen"
+  label="Demo aanvragen"
+  titel="Zie PlayerPath met jouw school erin."
+  tekst="Laat je gegevens achter. We plannen een demo waarin je ziet hoe jouw groepen, tarieven en spelers er straks uitzien."
+  band
+>
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+    <div class="lg:pt-2">
+      <ol class="border-t border-rand">
+        {
+          verwachting.map((punt, i) => (
+            <li class="flex gap-4 border-b border-rand py-4 text-[16px] text-zwart">
+              <span class="kop w-6 shrink-0 text-grijs">{i + 1}</span>
+              {punt}
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-6 text-[15px] leading-relaxed text-grijs">
+        Liever direct contact? Mail{" "}
+        <a href="mailto:info@sitefront.nl" class="font-semibold text-zwart underline decoration-rand underline-offset-4 hover:decoration-zwart">info@sitefront.nl</a>{" "}
+        of bel{" "}
+        <a href="tel:+31616220433" class="whitespace-nowrap font-semibold text-zwart underline decoration-rand underline-offset-4 hover:decoration-zwart">06 16 22 04 33</a>.
+      </p>
+    </div>
+
+    <form id="demoformulier" class="rounded-[1.5rem] border border-rand bg-papier p-6 sm:p-9" action={endpoint} method="POST">
+      <!-- Instellingen voor FormSubmit; de bezoeker ziet hier niets van. -->
+      <input type="hidden" name="_subject" value="Nieuwe demo-aanvraag via playerpath.nl" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_next" value={bedankt} />
+
+      <!-- Spamval: onzichtbaar voor mensen, bots vullen hem in. Zie het script onderaan. -->
+      <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+        <label for="website">Laat dit veld leeg</label>
+        <input id="website" type="text" name="_honey" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="naam" class="text-[15px] font-semibold text-zwart">Naam</label>
+          <input id="naam" name="naam" type="text" required autocomplete="name" class={veld} />
+        </div>
+        <div>
+          <label for="school" class="text-[15px] font-semibold text-zwart">Naam van je school</label>
+          <input id="school" name="school" type="text" required autocomplete="organization" class={veld} />
+        </div>
+        <div>
+          <label for="email" class="text-[15px] font-semibold text-zwart">E-mailadres</label>
+          <input id="email" name="email" type="email" required autocomplete="email" class={veld} />
+        </div>
+        <div>
+          <label for="telefoon" class="text-[15px] font-semibold text-zwart">Telefoonnummer</label>
+          <input
+            id="telefoon"
+            name="telefoon"
+            type="tel"
+            required
+            autocomplete="tel"
+            inputmode="tel"
+            pattern="[0-9+()\\-\\s]{8,}"
+            title="Vul een telefoonnummer in, bijvoorbeeld 06 12345678"
+            class={veld}
+          />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="spelers" class="text-[15px] font-semibold text-zwart">Aantal spelers</label>
+          <select id="spelers" name="spelers" class={veld}>
+            <option>Minder dan 50</option>
+            <option>50 tot 150</option>
+            <option>150 tot 300</option>
+            <option>Meer dan 300</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="bericht" class="text-[15px] font-semibold text-zwart">
+            Waar loop je nu tegenaan? <span class="font-normal text-grijs">(optioneel)</span>
+          </label>
+          <textarea id="bericht" name="bericht" rows="3" class={veld}></textarea>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="mt-7 inline-flex h-[3.25rem] w-full items-center justify-center rounded-full bg-groen px-7 text-[16px] font-semibold text-zwart transition-colors hover:bg-groen-hover sm:w-auto"
+      >
+        Demo aanvragen
+      </button>
+      <p class="mt-4 text-[13px] leading-relaxed text-grijs">
+        We gebruiken je gegevens alleen om contact met je op te nemen over PlayerPath.{" "}
+        <a href={`${basis}/privacy/`} class="underline underline-offset-2">Privacyverklaring</a>
+      </p>
+    </form>
+  </div>
+</Sectie>
+
+<script>
+  // Is de spamval ingevuld, dan versturen we niets. De bot krijgt de
+  // bedankpagina te zien, zodat hij niet merkt dat hij is tegengehouden.
+  const formulier = document.getElementById("demoformulier") as HTMLFormElement | null;
+  formulier?.addEventListener("submit", (e) => {
+    const val = formulier.querySelector<HTMLInputElement>('input[name="_honey"]');
+    if (val && val.value.trim() !== "") {
+      e.preventDefault();
+      const volgende = formulier.querySelector<HTMLInputElement>('input[name="_next"]')?.value;
+      if (volgende) window.location.href = volgende;
+    }
+  });
+</script>

@@ -1,0 +1,199 @@
+---
+// Zwevend menu, naar voorbeeld van zbnridderkerk.nl.
+// Bovenaan de homepage ligt het doorzichtig over de foto. Zodra je scrolt
+// wordt het een witte pil, zodat het leesbaar blijft boven lichte secties.
+// Zonder JavaScript blijft het gewoon de doorzichtige versie bovenaan staan.
+const links = [
+  { label: "Voetbalscholen", href: "/software-voetbalschool/" },
+  { label: "Keeperscholen", href: "/software-keeperschool/" },
+  { label: "Spelervolgsysteem", href: "/spelervolgsysteem/" },
+  { label: "Inschrijven", href: "/inschrijven-en-incasso/" },
+  { label: "Tarieven", href: "/tarieven/" },
+];
+
+interface Props {
+  /** Op de homepage ligt het menu over de foto. Op subpagina's staat het
+      vast bovenaan als witte pil, zodat de pagina eronder niet hoeft te schuiven. */
+  overFoto?: boolean;
+}
+const { overFoto = true } = Astro.props;
+
+const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
+const huidig = Astro.url.pathname.replace(/\/$/, "");
+const actief = (href: string) => huidig === href.replace(/\/$/, "");
+---
+
+<header
+  id="zwevend"
+  data-over-foto={overFoto ? "ja" : "nee"}
+  class={`zwevend inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 ${overFoto ? "fixed" : "is-vast sticky bg-papier pb-3 sm:pb-4"}`}
+>
+  <nav
+    class="balk mx-auto flex h-14 max-w-7xl items-center gap-6 rounded-full border px-3 pl-5 sm:h-16 sm:pl-6 sm:pr-2.5"
+    aria-label="Hoofdmenu"
+  >
+    <a href={`${basis}/`} class="relative flex shrink-0 items-center">
+      <img
+        src={`${basis}/logo/playerpath-logo-wit.png`}
+        alt="PlayerPath"
+        width="898"
+        height="192"
+        class="logo-wit h-6 w-auto sm:h-7"
+      />
+      <img
+        src={`${basis}/logo/playerpath-logo-donker.png`}
+        alt=""
+        width="898"
+        height="192"
+        class="logo-donker absolute left-0 top-0 h-6 w-auto sm:h-7"
+      />
+    </a>
+
+    <ul class="ml-4 hidden items-center gap-7 xl:flex">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={`${basis}${link.href}`}
+              aria-current={actief(link.href) ? "page" : undefined}
+              class="menulink text-[15px] font-medium aria-[current=page]:underline aria-[current=page]:decoration-groen aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="ml-auto flex items-center gap-2">
+      <a href="https://app.playerpath.nl" class="menulink hidden px-3 text-[15px] font-medium sm:block">
+        Inloggen
+      </a>
+      <a
+        href={`${basis}/#proef-aanvragen`}
+        class="hidden h-11 items-center rounded-full bg-groen px-5 text-[15px] font-semibold text-zwart transition-colors hover:bg-groen-hover sm:inline-flex"
+      >
+        Plan een demo
+      </a>
+      <button
+        id="menuknop"
+        type="button"
+        class="menuknop grid size-10 place-items-center rounded-full xl:hidden"
+        aria-expanded="false"
+        aria-controls="mobielmenu"
+      >
+        <span class="sr-only">Menu openen</span>
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 9h16M4 15h16"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div
+    id="mobielmenu"
+    hidden
+    class="mx-auto mt-2 max-w-7xl rounded-[1.75rem] bg-papier p-3 text-zwart shadow-[0_12px_40px_-12px_rgb(0_0_0/0.35)] xl:hidden"
+  >
+    <ul>
+      {
+        links.map((link) => (
+          <li>
+            <a href={`${basis}${link.href}`} class="block rounded-2xl px-4 py-3 text-[16px] font-medium hover:bg-band">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-2 grid grid-cols-2 gap-2">
+      <a href="https://app.playerpath.nl" class="rounded-full border border-rand px-4 py-3 text-center text-[15px] font-semibold">
+        Inloggen
+      </a>
+      <a href={`${basis}/#proef-aanvragen`} class="rounded-full bg-groen px-4 py-3 text-center text-[15px] font-semibold">
+        Plan een demo
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .zwevend {
+    font-family: var(--font-lees);
+  }
+  .balk {
+    border-color: rgb(255 255 255 / 0.28);
+    background: rgb(255 255 255 / 0.08);
+    color: #fff;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      color 0.25s ease;
+  }
+  .menulink {
+    color: rgb(255 255 255 / 0.88);
+    transition: color 0.2s ease;
+  }
+  .menulink:hover {
+    color: #fff;
+  }
+  .menuknop {
+    border: 1px solid rgb(255 255 255 / 0.3);
+    color: #fff;
+  }
+  .logo-donker {
+    opacity: 0;
+  }
+
+  /* Na scrollen: witte pil met donkere tekst. */
+  .zwevend.is-vast .balk {
+    background: #fff;
+    border-color: var(--color-rand);
+    box-shadow: 0 6px 24px -12px rgb(0 0 0 / 0.25);
+    color: var(--color-zwart);
+  }
+  .zwevend.is-vast .menulink {
+    color: var(--color-zwart);
+  }
+  .zwevend.is-vast .menulink:hover {
+    color: var(--color-grijs);
+  }
+  .zwevend.is-vast .menuknop {
+    border-color: var(--color-rand);
+    color: var(--color-zwart);
+  }
+  .zwevend.is-vast .logo-wit {
+    opacity: 0;
+  }
+  .zwevend.is-vast .logo-donker {
+    opacity: 1;
+  }
+</style>
+
+<script>
+  const kop = document.getElementById("zwevend");
+  const knop = document.getElementById("menuknop");
+  const paneel = document.getElementById("mobielmenu");
+
+  if (kop && kop.dataset.overFoto === "ja") {
+    let vorige: boolean | null = null;
+    const bijwerken = () => {
+      const vast = window.scrollY > 24;
+      if (vast === vorige) return;
+      vorige = vast;
+      kop.classList.toggle("is-vast", vast);
+    };
+    bijwerken();
+    window.addEventListener("scroll", bijwerken, { passive: true });
+  }
+
+  if (knop && paneel) {
+    knop.addEventListener("click", () => {
+      const openen = paneel.hidden;
+      paneel.hidden = !openen;
+      knop.setAttribute("aria-expanded", String(openen));
+      knop.querySelector(".sr-only")!.textContent = openen ? "Menu sluiten" : "Menu openen";
+    });
+  }
+</script>

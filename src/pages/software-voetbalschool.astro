@@ -7,6 +7,7 @@ import FeatureBlock from "../components/FeatureBlock.astro";
 import Screen from "../components/Screen.astro";
 import VisualPlanning from "../components/VisualPlanning.astro";
 import FaqBlock from "../components/FaqBlock.astro";
+import Offerings from "../components/Offerings.astro";
 import RelatedPages from "../components/RelatedPages.astro";
 import TrialForm from "../components/TrialForm.astro";
 import Footer from "../components/Footer.astro";
@@ -33,7 +34,7 @@ const vragen = [
 
 <Layout
   title="Software voor je voetbalschool | PlayerPath"
-  description="Software voor voetbalscholen: online inschrijven, automatische incasso, rooster en aanwezigheid op één plek. Voor blokken, clinics en kampen. Vanaf €59."
+  description="Software voor voetbalscholen: online inschrijven, automatische incasso, rooster en aanwezigheid op één plek. Voor blokken, clinics en kampen. Vanaf €55."
 >
   <Nav />
 
@@ -94,10 +95,12 @@ const vragen = [
       titel="Reken je eigen situatie door"
       alineas={[
         "Bij zestig spelers en zes trainingen per week kost het bijhouden van betalingen, aanwezigheid en terugkoppeling ongeveer twaalf uur per maand als je het met losse hulpmiddelen doet. Dat is anderhalve werkdag, elke maand, aan werk dat niemand ziet.",
-        "Op de homepage staat een rekentool waarin je je eigen aantallen invult. Hij laat per taak zien waar de tijd in gaat en wat er met PlayerPath van overblijft, inclusief de aannames waarmee gerekend wordt. Je kunt hem dus zelf nacontroleren.",
+        "Op de tarievenpagina staat een rekentool waarin je je eigen aantallen invult. Hij laat per taak zien waar de tijd in gaat en wat er met PlayerPath van overblijft, inclusief de aannames waarmee gerekend wordt. Je kunt hem dus zelf nacontroleren.",
       ]}
       tint
     />
+
+    <Offerings />
 
     <FaqBlock titel="Vragen van voetbalscholen" vragen={vragen} tint={false} />
 
@@ -115,7 +118,7 @@ const vragen = [
         },
         {
           titel: "Tarieven",
-          tekst: "De basis voor 59 euro per maand, zonder kosten per speler.",
+          tekst: "De basis voor 55 euro per maand, zonder kosten per speler.",
           href: "/tarieven/",
         },
       ]}

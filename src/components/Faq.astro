@@ -1,6 +1,12 @@
 ---
 import Button from "./Button.astro";
 
+interface Props {
+  /** Uit op pagina's die al een eigen FAQ-blok voor Google hebben. */
+  schema?: boolean;
+}
+const { schema = true } = Astro.props;
+
 // De vragen die een schoolhouder stelt vlak voordat hij ja zegt.
 // Links blijft de kop met een contactblok staan terwijl je door de vragen scrolt.
 //
@@ -13,7 +19,7 @@ const vragen = [
   },
   {
     v: "Wat kost het en zit ik ergens aan vast?",
-    a: "De basis kost 59 euro per maand, exclusief btw. Daarin zitten inschrijven, betalen, ledenbeheer, rooster, aanwezigheid en mededelingen. Spelerskaarten en je eigen logo en kleuren kosten elk 15 euro per maand extra, een extra vestiging 25 euro. Er zijn geen opstartkosten en geen kosten per speler, en je zegt maandelijks op.",
+    a: "De basis kost 55 euro per maand, exclusief btw. Daarin zitten inschrijven, betalen, ledenbeheer, rooster, aanwezigheid en mededelingen. Spelerskaarten en je eigen logo en kleuren kosten elk 15 euro per maand extra, een extra vestiging 25 euro. Er zijn geen opstartkosten en geen kosten per speler, en je zegt maandelijks op.",
   },
   {
     v: "Welke uitbreidingen heb ik nodig?",
@@ -143,7 +149,7 @@ const faqSchema = {
   </div>
 </section>
 
-<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} is:inline />}
 
 <style>
   .faq-item {
