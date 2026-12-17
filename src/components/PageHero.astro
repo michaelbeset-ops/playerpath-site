@@ -36,12 +36,12 @@ const kruimelSchema = {
 <section class="bg-inkt pb-16 pt-12 sm:pb-24 sm:pt-16">
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <nav aria-label="Kruimelpad" class="text-[13px] text-white/60">
-      <a href={`${basis}/`} class="transition-colors hover:text-white">PlayerPath</a>
+      <a href={`${basis}/`} class="inline-block py-1.5 transition-colors hover:text-white">PlayerPath</a>
       <span class="mx-2 text-white/30">/</span>
       {
         ouder && (
           <>
-            <a href={`${basis}${ouder.href}`} class="transition-colors hover:text-white">{ouder.naam}</a>
+            <a href={`${basis}${ouder.href}`} class="inline-block py-1.5 transition-colors hover:text-white">{ouder.naam}</a>
             <span class="mx-2 text-white/30">/</span>
           </>
         )
