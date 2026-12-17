@@ -31,7 +31,7 @@ const punten = [
   label="Spelerskaart en rapporten"
   titel="Elke speler zijn eigen kaart."
   tekst="Na elk rapport groeit de kaart mee. Kinderen willen hem laten zien en ouders zien waarvoor ze betalen."
-  band
+  toon="donker"
 >
   <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
     <ul
@@ -48,19 +48,19 @@ const punten = [
     </ul>
 
     <div>
-      <dl class="divide-y divide-rand border-y border-rand">
+      <dl class="divide-y divide-inkt-rand border-y border-inkt-rand">
         {
           punten.map((p) => (
             <div class="py-6">
-              <dt class="kop text-[1.35rem] leading-tight text-zwart">{p.titel}</dt>
-              <dd class="mt-2 text-[16px] leading-relaxed text-grijs">{p.tekst}</dd>
+              <dt class="kop text-[1.5rem] leading-tight text-white">{p.titel}</dt>
+              <dd class="mt-2 text-[16px] leading-relaxed text-white/65">{p.tekst}</dd>
             </div>
           ))
         }
       </dl>
-      <p class="mt-6 text-[15px] text-grijs">
+      <p class="mt-7 text-[15px] text-white/65">
         Spelerskaarten zijn een uitbreiding van &euro; {spelerskaartenPrijs} per maand.{" "}
-        <a href={`${basis}/spelervolgsysteem/`} class="font-semibold text-zwart underline decoration-rand underline-offset-4 hover:decoration-zwart">
+        <a href={`${basis}/spelervolgsysteem/`} class="font-semibold text-white underline decoration-groen underline-offset-4 hover:text-groen">
           Meer over het spelervolgsysteem
         </a>
       </p>

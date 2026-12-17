@@ -17,7 +17,7 @@ const foto = Object.values(bestanden)[0]?.default;
 const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<section class="hero relative isolate flex min-h-[100svh] items-end overflow-hidden bg-[#1d2621] sm:min-h-[min(100svh,58rem)]">
+<section class="hero relative isolate flex min-h-[100svh] items-end overflow-hidden bg-inkt sm:min-h-[min(100svh,58rem)]">
   {
     foto ? (
       <Image
@@ -37,7 +37,7 @@ const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
     )
   }
   <!-- Eén egale laag, geen verloop: houdt witte tekst leesbaar op elke foto. -->
-  <div class="absolute inset-0 -z-10 bg-[rgb(10_14_12/0.3)]" aria-hidden="true"></div>
+  <div class="absolute inset-0 -z-10 bg-[rgb(11_18_32/0.32)]" aria-hidden="true"></div>
 
   <div class="mx-auto w-full max-w-7xl px-5 pb-12 pt-32 sm:px-8 sm:pb-20 lg:pb-24">
     <p class="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/85 sm:text-[13px] sm:tracking-[0.16em]">

@@ -3,75 +3,206 @@ import { Image } from "astro:assets";
 import Sectie from "../Sectie.astro";
 import inschrijven from "../../assets/screens/inschrijven-mobiel.png";
 import betalingen from "../../assets/uitsnedes/betalingen.png";
-import trainingen from "../../assets/uitsnedes/rooster.png";
+import rooster from "../../assets/uitsnedes/rooster.png";
 import aanwezigheid from "../../assets/uitsnedes/aanwezigheid.png";
 
-// Vier onderdelen, elk met een echte schermafbeelding recht in een afgerond
-// kader. Op een telefoon swipe je er van links naar rechts doorheen.
+// Vier onderdelen. Op een groot scherm klik je links een onderdeel aan en
+// verschijnt rechts het echte scherm, groot genoeg om te lezen. Op een
+// telefoon swipe je van links naar rechts langs de vier.
+// Zonder JavaScript blijft het eerste onderdeel gewoon staan.
 const onderdelen = [
   {
+    id: "inschrijven",
     titel: "Inschrijven",
-    tekst: "Ouders schrijven hun kind in via jouw eigen link en kiezen zelf het tarief. Jij keurt goed en de speler staat klaar.",
+    tekst: "Ouders schrijven hun kind in via jouw eigen link en kiezen zelf het tarief. Jij keurt goed en de speler, het ouderaccount en het abonnement staan klaar.",
+    details: "Eigen inschrijflink · Automatische wachtlijst",
     beeld: inschrijven,
     alt: "Het inschrijfformulier van een voetbalschool op een telefoon",
     telefoon: true,
   },
   {
+    id: "betalen",
     titel: "Betalen",
-    tekst: "iDEAL voor eenmalig, automatische incasso voor abonnementen. Herinneringen gaan vanzelf en storno's worden herkend.",
+    tekst: "iDEAL voor eenmalig, automatische incasso voor abonnementen. Herinneringen gaan vanzelf en je ziet per speler wat binnen is en wat openstaat.",
+    details: "Via Mollie · Termijnen · Storno's herkend",
     beeld: betalingen,
     alt: "Het betalingenoverzicht in PlayerPath met ontvangen, openstaande en achterstallige bedragen",
   },
   {
+    id: "rooster",
     titel: "Rooster",
-    tekst: "Eén rooster dat trainers en ouders allebei zien. Vol is vol, de rest komt op de wachtlijst.",
-    beeld: trainingen,
+    tekst: "Eén rooster dat trainers en ouders allebei zien. Per groep, locatie en trainer, en wekelijks herhalen stel je één keer in.",
+    details: "Groepen · Locaties · Trainers",
+    beeld: rooster,
     alt: "Het trainingsrooster in PlayerPath met de komende trainingen per groep",
   },
   {
+    id: "aanwezigheid",
     titel: "Aanwezigheid",
-    tekst: "Afvinken op je telefoon, naast het veld. Ouders melden hun kind zelf af.",
+    tekst: "Afvinken op je telefoon, naast het veld. Ouders melden hun kind zelf af, dus je weet vooraf wie er komt.",
+    details: "Op de telefoon · Afmelden door ouders",
     beeld: aanwezigheid,
     alt: "Een training in PlayerPath met 8 van de 9 spelers aanwezig",
   },
 ];
+
+const nummer = (i: number) => String(i + 1).padStart(2, "0");
 ---
 
 <Sectie
   id="functies"
   label="Wat het regelt"
-  titel="Inschrijven, betalen, rooster en aanwezigheid."
-  tekst="Alles wat je nu in Excel, WhatsApp en losse Tikkies doet, op één plek. Zonder overtypen."
+  titel="Je hele administratie op één plek."
+  tekst="Alles wat je nu in Excel, WhatsApp en losse Tikkies doet. Inschrijven, betalen, rooster en aanwezigheid, zonder overtypen."
 >
-  <ul class="swipe -mx-5 flex scroll-px-5 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pb-0">
-    {
-      onderdelen.map((o) => (
-        <li class="w-[84%] shrink-0 snap-start sm:w-auto">
-          <div class="aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-rand bg-band">
+  <!-- Groot scherm: lijst links, scherm rechts -->
+  <div class="functies hidden gap-16 lg:grid lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
+    <div role="tablist" aria-label="Onderdelen van PlayerPath" aria-orientation="vertical" class="border-t border-rand">
+      {
+        onderdelen.map((o, i) => (
+          <button
+            type="button"
+            role="tab"
+            id={`tab-${o.id}`}
+            aria-controls={`paneel-${o.id}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            tabindex={i === 0 ? 0 : -1}
+            class="tab group relative block w-full border-b border-rand py-7 pl-16 pr-2 text-left"
+          >
+            <span class="tab-streep absolute bottom-[-1px] left-0 top-[-1px] w-[3px]" aria-hidden="true" />
+            <span class="tab-nummer kop absolute left-6 top-7 text-[1.05rem]">{nummer(i)}</span>
+            <span class="tab-titel kop block text-[1.75rem] leading-tight">{o.titel}</span>
+            <span class="tab-tekst mt-3 block text-[16px] leading-relaxed text-grijs">{o.tekst}</span>
+            <span class="tab-tekst mt-3 block text-[13px] font-semibold uppercase tracking-[0.08em] text-zwart/70">
+              {o.details}
+            </span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="relative self-start rounded-[2rem] bg-inkt p-4 xl:p-5">
+      {
+        onderdelen.map((o, i) => (
+          <div
+            role="tabpanel"
+            id={`paneel-${o.id}`}
+            aria-labelledby={`tab-${o.id}`}
+            hidden={i !== 0}
+            class="paneel aspect-[4/3] overflow-hidden rounded-[1.35rem] bg-band"
+          >
             {o.telefoon ? (
-              <div class="flex h-full justify-center px-6 pt-8">
+              <div class="flex h-full justify-center bg-inkt-vlak px-10 pt-12">
                 <Image
                   src={o.beeld}
                   alt={o.alt}
-                  widths={[320, 640]}
-                  sizes="(min-width: 640px) 280px, 60vw"
-                  class="h-auto w-[52%] self-start rounded-t-[1.25rem] border border-b-0 border-rand"
+                  widths={[400, 800]}
+                  sizes="340px"
+                  class="h-auto w-[52%] self-start rounded-t-[1.5rem]"
                 />
               </div>
             ) : (
               <Image
                 src={o.beeld}
                 alt={o.alt}
-                widths={[640, 960, 1400]}
-                sizes="(min-width: 1280px) 600px, (min-width: 640px) 48vw, 84vw"
+                widths={[800, 1200, 1600]}
+                sizes="(min-width: 1280px) 700px, 56vw"
                 class="h-full w-full object-cover object-left-top"
               />
             )}
           </div>
-          <h3 class="kop mt-5 text-[1.45rem] leading-tight text-zwart">{o.titel}</h3>
-          <p class="mt-2 max-w-md text-[16px] leading-relaxed text-grijs">{o.tekst}</p>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Telefoon en tablet: swipen langs de vier -->
+  <ul class="swipe -mx-5 flex scroll-px-5 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:hidden">
+    {
+      onderdelen.map((o, i) => (
+        <li class="w-[86%] shrink-0 snap-start sm:w-[60%]">
+          <div class="rounded-[1.5rem] bg-inkt p-2.5">
+            <div class="aspect-square overflow-hidden rounded-[1.1rem] bg-band sm:aspect-[4/3]">
+              {o.telefoon ? (
+                <div class="flex h-full justify-center bg-inkt-vlak px-5 pt-6">
+                  <Image src={o.beeld} alt={o.alt} widths={[320, 640]} sizes="50vw" class="h-auto w-[68%] self-start rounded-t-[1.1rem] sm:w-[52%]" />
+                </div>
+              ) : (
+                <Image src={o.beeld} alt={o.alt} widths={[640, 960]} sizes="86vw" class="h-full w-full object-cover object-left-top" />
+              )}
+            </div>
+          </div>
+          <p class="kop mt-6 text-[1rem] text-groen-tekst">{nummer(i)}</p>
+          <h3 class="kop mt-1 text-[1.6rem] leading-tight text-zwart">{o.titel}</h3>
+          <p class="mt-2 text-[16px] leading-relaxed text-grijs">{o.tekst}</p>
         </li>
       ))
     }
   </ul>
 </Sectie>
+
+<style>
+  .tab {
+    cursor: pointer;
+  }
+  .tab-streep {
+    background: transparent;
+    transition: background-color 0.25s ease;
+  }
+  .tab-nummer {
+    color: var(--color-grijs);
+  }
+  .tab-titel {
+    color: var(--color-grijs);
+    transition: color 0.2s ease;
+  }
+  /* Alleen het gekozen onderdeel toont zijn uitleg; de rest blijft een rustige lijst. */
+  .tab-tekst {
+    display: none;
+  }
+  .tab:hover .tab-titel {
+    color: var(--color-zwart);
+  }
+  .tab[aria-selected="true"] .tab-streep {
+    background: var(--color-groen);
+  }
+  .tab[aria-selected="true"] .tab-nummer {
+    color: var(--color-groen-tekst);
+  }
+  .tab[aria-selected="true"] .tab-titel {
+    color: var(--color-zwart);
+  }
+  .tab[aria-selected="true"] .tab-tekst {
+    display: block;
+  }
+  .tab:focus-visible {
+    outline-offset: -2px;
+  }
+</style>
+
+<script>
+  const lijst = document.querySelector<HTMLElement>(".functies [role=tablist]");
+  if (lijst) {
+    const tabs = [...lijst.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const kies = (doel: HTMLButtonElement) => {
+      for (const tab of tabs) {
+        const actief = tab === doel;
+        tab.setAttribute("aria-selected", String(actief));
+        tab.tabIndex = actief ? 0 : -1;
+        const paneel = document.getElementById(tab.getAttribute("aria-controls")!);
+        if (paneel) paneel.hidden = !actief;
+      }
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => kies(tab));
+      tab.addEventListener("keydown", (e) => {
+        const stap = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+        if (!stap) return;
+        e.preventDefault();
+        const volgende = tabs[(i + stap + tabs.length) % tabs.length];
+        kies(volgende);
+        volgende.focus();
+      });
+    });
+  }
+</script>
