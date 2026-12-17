@@ -37,10 +37,17 @@ const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
     <link rel="icon" type="image/png" sizes="64x64" href={`${basis}/logo/playerpath-favicon-64.png`} />
     <link rel="icon" type="image/png" sizes="256x256" href={`${basis}/logo/playerpath-favicon-256.png`} />
     <link rel="apple-touch-icon" href={`${basis}/logo/playerpath-favicon-256.png`} />
-    <link rel="canonical" href={canoniek} />
-    <!-- Eén Nederlandstalige site voor Nederland en Vlaanderen. -->
-    <link rel="alternate" hreflang="nl" href={canoniek} />
-    <link rel="alternate" hreflang="x-default" href={canoniek} />
+    {
+      /* Een pagina die niet in Google hoort, krijgt geen canonical: op de
+         404-pagina wees die anders naar /404/, een adres dat niet bestaat. */
+      !noindex && (
+        <>
+          <link rel="canonical" href={canoniek} />
+          <link rel="alternate" hreflang="nl" href={canoniek} />
+          <link rel="alternate" hreflang="x-default" href={canoniek} />
+        </>
+      )
+    }
     {noindex && <meta name="robots" content="noindex, follow" />}
 
     <meta property="og:url" content={canoniek} />
