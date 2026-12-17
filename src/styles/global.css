@@ -12,19 +12,21 @@
   --color-ink-soft: #131f33;
   --color-ink-line: #24334d;
 
+  /* Oude tokens van de subpagina's, gelijkgetrokken met de logokleuren:
+     geen mintgroene vlakken meer, maar hetzelfde lichtgrijs als de homepage. */
   /* Accent */
   --color-accent: #22c55e;
   --color-accent-deep: #15803d;
-  --color-accent-soft: #e8f7ee;
+  --color-accent-soft: #f2f4f7;
 
   /* Tekst op licht */
-  --color-body: #1b2a3a;
-  --color-muted: #5a6b7d;
+  --color-body: #0b1220;
+  --color-muted: #556173;
 
   /* Vlakken en lijnen op licht */
   --color-surface: #ffffff;
-  --color-tint: #f2faf5;
-  --color-line: #e3eaf1;
+  --color-tint: #f2f4f7;
+  --color-line: #e1e6ed;
 
   /* Leesletter voor de hele site; koppen krijgen Archivo, zie onder. */
   --font-sans: "DM Sans Variable", ui-sans-serif, sans-serif;
@@ -71,6 +73,8 @@
   h3 {
     font-family: var(--font-kop);
     font-stretch: 88%;
+    /* Archivo smal en strak gespatieerd plakt woorden snel aan elkaar. */
+    word-spacing: 0.06em;
   }
 }
 

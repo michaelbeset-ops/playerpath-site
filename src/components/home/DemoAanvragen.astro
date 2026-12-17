@@ -32,7 +32,7 @@ const veld =
   toon="donker"
 >
   <div class="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
-    <div class="flex flex-col gap-7">
+    <div class="order-2 flex flex-col gap-7 lg:order-none">
       <div id="hoe-het-werkt" class="flex scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] border border-inkt-rand bg-inkt-vlak">
         <div class="h-48 shrink-0 overflow-hidden sm:h-56 lg:h-44">
           <Image
@@ -72,7 +72,7 @@ const veld =
       </p>
     </div>
 
-    <form id="demoformulier" class="self-start rounded-[1.75rem] bg-papier p-6 sm:p-10" action={endpoint} method="POST">
+    <form id="demoformulier" class="order-1 self-start lg:order-none rounded-[1.75rem] bg-papier p-6 sm:p-10" action={endpoint} method="POST">
       <!-- Instellingen voor FormSubmit; de bezoeker ziet hier niets van. -->
       <input type="hidden" name="_subject" value="Nieuwe demo-aanvraag via playerpath.nl" />
       <input type="hidden" name="_template" value="table" />

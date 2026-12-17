@@ -1,6 +1,5 @@
 ---
 import Button from "./Button.astro";
-import PitchLines from "./PitchLines.astro";
 
 // De kop van een landingspagina: kruimelpad, één duidelijke H1, en meteen
 // een reden om door te lezen. Het kruimelpad staat er ook als gestructureerde
@@ -34,75 +33,47 @@ const kruimelSchema = {
 };
 ---
 
-<section class="relative isolate overflow-hidden bg-ink pt-16 pb-16 sm:pt-20 sm:pb-20">
-  <div class="mx-auto max-w-4xl px-5 sm:px-8">
+<section class="bg-inkt pb-16 pt-12 sm:pb-24 sm:pt-16">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <nav aria-label="Kruimelpad" class="text-[13px] text-white/60">
       <a href={`${basis}/`} class="transition-colors hover:text-white">PlayerPath</a>
-      <span class="mx-2 text-white/25">/</span>
+      <span class="mx-2 text-white/30">/</span>
       {
         ouder && (
           <>
             <a href={`${basis}${ouder.href}`} class="transition-colors hover:text-white">{ouder.naam}</a>
-            <span class="mx-2 text-white/25">/</span>
+            <span class="mx-2 text-white/30">/</span>
           </>
         )
       }
-      <span class="text-white/70">{kruimel}</span>
+      <span class="text-white/75">{kruimel}</span>
     </nav>
 
-    <p class="mt-8 text-xs font-semibold uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
-    <h1
-      class="mt-3 text-balance text-[2.4rem] font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.4rem]"
-    >
-      {title}
-    </h1>
-    <p class="mt-5 max-w-2xl text-pretty text-lg leading-relaxed text-white/65">{intro}</p>
-    {meta && <p class="mt-4 text-sm text-white/60">{meta}</p>}
+    <div class="mt-10 max-w-4xl sm:mt-14">
+      <p class="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/75">
+        <span class="h-0.5 w-7 rounded-full bg-groen" aria-hidden="true"></span>
+        {eyebrow}
+      </p>
+      <h1 class="kop mt-5 text-balance break-words text-[2.1rem] leading-[0.98] text-white min-[380px]:text-[2.4rem] sm:text-[3.6rem] lg:text-[4.4rem]">
+        {title}
+      </h1>
+      <p class="mt-6 max-w-2xl text-pretty text-[17px] leading-relaxed text-white/75 sm:text-[19px]">{intro}</p>
+      {meta && <p class="mt-4 text-sm text-white/60">{meta}</p>}
+    </div>
 
     {
       punten.length > 0 && (
-        <ul class="mt-8 grid gap-2.5 sm:grid-cols-2">
+        <ul class="mt-10 grid max-w-4xl border-t border-inkt-rand sm:grid-cols-2 sm:gap-x-10">
           {punten.map((punt) => (
-            <li class="flex items-start gap-3 text-[15px] leading-snug text-white/80">
-              <svg
-                class="mt-1 size-4 shrink-0 text-accent"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 6 9 17l-5-5" />
-              </svg>
-              {punt}
-            </li>
+            <li class="border-b border-inkt-rand py-3.5 text-[15px] leading-snug text-white/85">{punt}</li>
           ))}
         </ul>
       )
     }
 
-    <div class="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-7">
+    <div class="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
       <Button href={`${basis}/#proef-aanvragen`} size="lg">Plan een demo</Button>
-      <a
-        href={`${basis}/tarieven/`}
-        class="group inline-flex items-center gap-2 text-[15px] font-semibold text-white/75 transition-colors hover:text-white"
-      >
-        Bekijk de tarieven
-        <svg
-          class="btn-arrow size-4"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M5 12h14M13 6l6 6-6 6"></path>
-        </svg>
-      </a>
+      <Button href={`${basis}/tarieven/`} size="lg" variant="outline">Bekijk de tarieven</Button>
     </div>
   </div>
 </section>
