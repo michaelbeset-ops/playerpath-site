@@ -1,0 +1,50 @@
+---
+import { Image } from "astro:assets";
+import Sectie from "../../Sectie.astro";
+import dashboard from "../../../assets/uitsnedes/dashboard-boven.png";
+
+// Ontwerp B: nu tegenover straks. Herkenning van de chaos van nu, en per
+// onderwerp in één zin hoe het met PlayerPath gaat. Daaronder het dashboard.
+const rijen = [
+  { onderwerp: "Inschrijven", nu: "Aanmeldingen via WhatsApp en mail, en alles overtypen in Excel.", straks: "Ouders schrijven zelf in via je eigen link. Speler en abonnement staan meteen klaar." },
+  { onderwerp: "Betalen", nu: "Tikkies sturen, afschriften naast elkaar leggen en achter mensen aan.", straks: "Automatische incasso en iDEAL. Herinneringen gaan vanzelf." },
+  { onderwerp: "Rooster", nu: "Een gedeeld document dat nooit helemaal klopt.", straks: "Eén rooster per groep, locatie en trainer. Iedereen ziet hetzelfde." },
+  { onderwerp: "Aanwezigheid", nu: "Een lijstje op papier en afmeldingen die verdwijnen in de groepsapp.", straks: "Afvinken op je telefoon. Ouders melden zelf af." },
+  { onderwerp: "Berichten", nu: "Vijf groepsapps en toch mist er iemand iets.", straks: "Eén bericht naar de ouders van een groep of de hele school." },
+];
+---
+
+<Sectie
+  id="functies"
+  label="Wat het regelt"
+  titel="Van losse appjes naar één systeem."
+  tekst="Zo gaat het nu bij de meeste scholen. En zo gaat het met PlayerPath."
+>
+  <div class="hidden grid-cols-[0.6fr_1fr_1.2fr] gap-10 border-b-2 border-zwart pb-4 text-[12px] font-semibold uppercase tracking-[0.16em] lg:grid">
+    <span class="text-grijs">Onderwerp</span>
+    <span class="text-grijs">Nu</span>
+    <span class="text-groen-tekst">Met PlayerPath</span>
+  </div>
+  <ul>
+    {
+      rijen.map((r) => (
+        <li class="grid gap-3 border-b border-rand py-7 lg:grid-cols-[0.6fr_1fr_1.2fr] lg:items-baseline lg:gap-10">
+          <h3 class="kop text-[1.6rem] leading-tight text-zwart">{r.onderwerp}</h3>
+          <p class="text-[16px] leading-relaxed text-grijs">
+            <span class="mr-2 text-[12px] font-semibold uppercase tracking-[0.14em] lg:hidden">Nu</span>
+            {r.nu}
+          </p>
+          <p class="text-[17px] font-medium leading-relaxed text-zwart sm:text-[18px]">
+            <span class="mr-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-groen-tekst lg:hidden">Straks</span>
+            {r.straks}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-14 rounded-[2rem] bg-inkt p-3 sm:mt-20 sm:p-4">
+    <Image src={dashboard} alt="Het dashboard van PlayerPath met spelers, rating, rapporten en omzet" widths={[640, 1100, 1600, 2200]} sizes="(min-width: 1280px) 1240px, 94vw" class="h-auto w-full rounded-[1.4rem]" />
+  </div>
+  <p class="mt-5 text-center text-[15px] text-grijs">Dit zie je elke ochtend als je inlogt.</p>
+</Sectie>

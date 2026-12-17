@@ -1,0 +1,48 @@
+---
+import { Image } from "astro:assets";
+import Sectie from "../../Sectie.astro";
+import dashboard from "../../../assets/uitsnedes/dashboard-boven.png";
+
+// Ontwerp C: het product als held. Eerst één groot, recht scherm, daaronder
+// vier korte beloftes naast elkaar en een link naar alle functies.
+const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
+const beloftes = [
+  { titel: "Inschrijven", kop: "Ouders schrijven zelf in.", tekst: "Via je eigen link, met het juiste tarief. Jij keurt alleen goed." },
+  { titel: "Betalen", kop: "Het geld komt vanzelf.", tekst: "Incasso en iDEAL, met herinneringen die je niet zelf hoeft te sturen." },
+  { titel: "Rooster", kop: "Iedereen ziet hetzelfde.", tekst: "Per groep, locatie en trainer. Eén keer instellen, elke week goed." },
+  { titel: "Aanwezigheid", kop: "Je weet wie er komt.", tekst: "Afvinken naast het veld. Afmeldingen komen niet meer via de app." },
+];
+---
+
+<Sectie
+  id="functies"
+  label="Wat het regelt"
+  titel="Eén systeem. Al je administratie."
+  tekst="Alles wat je nu in Excel, WhatsApp en losse Tikkies doet, staat op één plek. Zonder overtypen."
+  toon="band"
+>
+  <div class="rounded-[2rem] bg-inkt p-3 sm:p-4 lg:p-5">
+    <Image src={dashboard} alt="Het dashboard van PlayerPath met spelers, rating, rapporten en omzet" widths={[640, 1100, 1600, 2200]} sizes="(min-width: 1280px) 1240px, 94vw" class="h-auto w-full rounded-[1.4rem]" />
+  </div>
+
+  <ul class="mt-14 grid gap-x-10 gap-y-10 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      beloftes.map((b, i) => (
+        <li class="border-t-2 border-zwart pt-6">
+          <p class="flex items-baseline gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-grijs">
+            <span class="kop text-[1rem] tracking-normal text-groen-tekst">{String(i + 1).padStart(2, "0")}</span>
+            {b.titel}
+          </p>
+          <h3 class="kop mt-4 text-[1.65rem] leading-[1.05] text-zwart">{b.kop}</h3>
+          <p class="mt-3 text-[16px] leading-relaxed text-grijs">{b.tekst}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="mt-12 text-[16px]">
+    <a href={`${basis}/tarieven/#alles`} class="font-semibold text-zwart underline decoration-groen decoration-2 underline-offset-4 hover:text-groen-tekst">
+      Bekijk alle functies
+    </a>
+  </p>
+</Sectie>
