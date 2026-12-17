@@ -14,9 +14,9 @@ export const basis = {
     "Herinneringen en storno's automatisch",
     "Ledenbeheer met rollen",
     "Rooster, trainers en aanwezigheid",
-    "Spelersrapporten en ontwikkeling per speler",
     "Mededelingen aan ouders en groepen",
     "App op de telefoon voor ouders en trainers",
+    "Spelersrapporten en ontwikkeling per speler",
     "Exports en financieel werkboek",
   ],
 };

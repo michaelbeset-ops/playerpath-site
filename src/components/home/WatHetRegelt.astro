@@ -7,6 +7,8 @@ import betalingen from "../../assets/uitsnedes/betalingen.png";
 import rooster from "../../assets/uitsnedes/rooster.png";
 import aanwezigheid from "../../assets/uitsnedes/aanwezigheid.png";
 
+const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 // Een rustig raster van tegels. Eén grote tegel met het
 // dashboard, daaromheen vier tegels die elk één ding beloven.
 const tegels = [
@@ -60,5 +62,18 @@ const tegels = [
       ))
     }
     </ul>
+
+    <div id="rapporten" class="mt-4 flex flex-col gap-5 rounded-[2rem] border border-rand p-7 sm:mt-5 sm:p-9 lg:flex-row lg:items-center lg:justify-between lg:gap-12 lg:px-10 lg:py-8">
+      <div class="max-w-2xl">
+        <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-grijs">Ook in PlayerPath</p>
+        <h3 class="kop mt-2 text-[1.35rem] leading-tight text-zwart sm:text-[1.5rem]">Spelers volgen met een kort rapport.</h3>
+        <p class="mt-2 text-[16px] leading-relaxed text-grijs">
+          Trainers vullen na de training een rapport in. Bij een oudergesprek heb je de ontwikkeling van elke speler bij de hand.
+        </p>
+      </div>
+      <a href={`${basis}/spelervolgsysteem/`} class="shrink-0 text-[15px] font-semibold text-zwart underline decoration-groen underline-offset-4 hover:text-groen-tekst">
+        Meer over spelers volgen
+      </a>
+    </div>
   </div>
 </Sectie>
