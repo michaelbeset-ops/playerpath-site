@@ -28,6 +28,32 @@
 
   --font-sans: "Outfit Variable", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* ---- Herontwerp (2026-12): rust naar voorbeeld van zbnridderkerk.nl ----
+     Witte basis, lichtgrijze banden, bijna zwarte tekst. Groen alleen voor
+     knoppen en één accent per sectie. De oude tokens hierboven blijven tot
+     alle secties over zijn, anders breken de subpagina's halverwege. */
+  --color-papier: #ffffff;
+  --color-band: #f3f4f2;
+  --color-zwart: #121614;
+  --color-grijs: #5b625e;
+  --color-rand: #e2e5e1;
+  --color-groen: #22c55e;
+  --color-groen-hover: #1fb455;
+
+  --font-kop: "Archivo Variable", ui-sans-serif, sans-serif;
+  --font-lees: "DM Sans Variable", ui-sans-serif, sans-serif;
+}
+
+/* Koppen: zwaar en iets smaller gezet. Smaller geeft een sportieve kop en
+   laat "administratie." op 360 px nog op één regel passen. */
+.kop {
+  font-family: var(--font-kop);
+  font-weight: 820;
+  font-stretch: 88%;
+  letter-spacing: -0.025em;
+  /* Smal gezet met negatieve spatiëring plakken woorden anders aan elkaar. */
+  word-spacing: 0.06em;
 }
 
 html {
