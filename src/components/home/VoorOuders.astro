@@ -1,16 +1,17 @@
 ---
 import { Image } from "astro:assets";
 import Sectie from "../Sectie.astro";
-import training from "../../assets/sfeer/jeugdtraining.jpg";
+import training from "../../assets/sfeer/bal-aan-de-voet.jpg";
 import facturen from "../../assets/screens/facturen-mobiel.png";
 
 // Waar ouders het voor doen, en wat ze op hun telefoon zien.
-// Foto: Quilia via Unsplash (Unsplash License), unsplash.com/photos/AvcBDbR-LWc.
+// Foto: Omar Ramadan via Unsplash (Unsplash License), unsplash.com/photos/9S3h3wiL53U.
+// Bewust zonder herkenbare gezichten: de licentie dekt geen portretrecht.
 const schermen = [
   {
     beeld: training,
     foto: true,
-    alt: "Kinderen die op een grasveld om de bal strijden, met een doel op de achtergrond",
+    alt: "Een voetbal bij de voet van een speler, naast de lijn van het veld",
     titel: "Inschrijven zonder app",
     tekst: "Via jouw link kiezen ze een groep, vullen ze de gegevens in en betalen ze in één keer.",
   },
@@ -36,7 +37,7 @@ const schermen = [
         <li class="w-[84%] shrink-0 snap-start sm:w-auto">
           {s.foto ? (
             <div class="aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-inkt sm:aspect-[5/4]">
-              <Image src={s.beeld} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 640px) 600px, 84vw" class="h-full w-full object-cover object-[50%_70%]" />
+              <Image src={s.beeld} alt={s.alt} widths={[480, 800, 1200]} sizes="(min-width: 640px) 600px, 84vw" class="h-full w-full object-cover object-[72%_55%]" />
             </div>
           ) : (
           <div class="flex aspect-[4/5] justify-center overflow-hidden rounded-[1.5rem] bg-inkt px-6 pt-8 sm:aspect-[5/4] sm:pt-12">
