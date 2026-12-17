@@ -11,10 +11,23 @@ const links = [
   { label: "Tarieven", href: "/tarieven/" },
 ];
 
+interface Props {
+  /** Op de homepage ligt het menu over de foto. Op subpagina's staat het
+      vast bovenaan als witte pil, zodat de pagina eronder niet hoeft te schuiven. */
+  overFoto?: boolean;
+}
+const { overFoto = true } = Astro.props;
+
 const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
+const huidig = Astro.url.pathname.replace(/\/$/, "");
+const actief = (href: string) => huidig === href.replace(/\/$/, "");
 ---
 
-<header id="zwevend" class="zwevend fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+<header
+  id="zwevend"
+  data-over-foto={overFoto ? "ja" : "nee"}
+  class={`zwevend inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4 ${overFoto ? "fixed" : "is-vast sticky bg-papier pb-3 sm:pb-4"}`}
+>
   <nav
     class="balk mx-auto flex h-14 max-w-7xl items-center gap-6 rounded-full border px-3 pl-5 sm:h-16 sm:pl-6 sm:pr-2.5"
     aria-label="Hoofdmenu"
@@ -40,7 +53,11 @@ const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
       {
         links.map((link) => (
           <li>
-            <a href={`${basis}${link.href}`} class="menulink text-[15px] font-medium">
+            <a
+              href={`${basis}${link.href}`}
+              aria-current={actief(link.href) ? "page" : undefined}
+              class="menulink text-[15px] font-medium aria-[current=page]:underline aria-[current=page]:decoration-groen aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+            >
               {link.label}
             </a>
           </li>
@@ -159,7 +176,7 @@ const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
   const knop = document.getElementById("menuknop");
   const paneel = document.getElementById("mobielmenu");
 
-  if (kop) {
+  if (kop && kop.dataset.overFoto === "ja") {
     let vorige: boolean | null = null;
     const bijwerken = () => {
       const vast = window.scrollY > 24;

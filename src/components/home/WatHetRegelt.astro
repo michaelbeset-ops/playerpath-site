@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import Sectie from "../Sectie.astro";
+import inschrijven from "../../assets/screens/inschrijven-mobiel.png";
+import betalingen from "../../assets/uitsnedes/betalingen.png";
+import trainingen from "../../assets/uitsnedes/rooster.png";
+import aanwezigheid from "../../assets/uitsnedes/aanwezigheid.png";
+
+// Vier onderdelen, elk met een echte schermafbeelding recht in een afgerond
+// kader. Op een telefoon swipe je er van links naar rechts doorheen.
+const onderdelen = [
+  {
+    titel: "Inschrijven",
+    tekst: "Ouders schrijven hun kind in via jouw eigen link en kiezen zelf het tarief. Jij keurt goed en de speler staat klaar.",
+    beeld: inschrijven,
+    alt: "Het inschrijfformulier van een voetbalschool op een telefoon",
+    telefoon: true,
+  },
+  {
+    titel: "Betalen",
+    tekst: "iDEAL voor eenmalig, automatische incasso voor abonnementen. Herinneringen gaan vanzelf en storno's worden herkend.",
+    beeld: betalingen,
+    alt: "Het betalingenoverzicht in PlayerPath met ontvangen, openstaande en achterstallige bedragen",
+  },
+  {
+    titel: "Rooster",
+    tekst: "Eén rooster dat trainers en ouders allebei zien. Vol is vol, de rest komt op de wachtlijst.",
+    beeld: trainingen,
+    alt: "Het trainingsrooster in PlayerPath met de komende trainingen per groep",
+  },
+  {
+    titel: "Aanwezigheid",
+    tekst: "Afvinken op je telefoon, naast het veld. Ouders melden hun kind zelf af.",
+    beeld: aanwezigheid,
+    alt: "Een training in PlayerPath met 8 van de 9 spelers aanwezig",
+  },
+];
+---
+
+<Sectie
+  id="functies"
+  label="Wat het regelt"
+  titel="Inschrijven, betalen, rooster en aanwezigheid."
+  tekst="Alles wat je nu in Excel, WhatsApp en losse Tikkies doet, op één plek. Zonder overtypen."
+>
+  <ul class="swipe -mx-5 flex scroll-px-5 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pb-0">
+    {
+      onderdelen.map((o) => (
+        <li class="w-[84%] shrink-0 snap-start sm:w-auto">
+          <div class="aspect-[4/3] overflow-hidden rounded-[1.25rem] border border-rand bg-band">
+            {o.telefoon ? (
+              <div class="flex h-full justify-center px-6 pt-8">
+                <Image
+                  src={o.beeld}
+                  alt={o.alt}
+                  widths={[320, 640]}
+                  sizes="(min-width: 640px) 280px, 60vw"
+                  class="h-auto w-[52%] self-start rounded-t-[1.25rem] border border-b-0 border-rand"
+                />
+              </div>
+            ) : (
+              <Image
+                src={o.beeld}
+                alt={o.alt}
+                widths={[640, 960, 1400]}
+                sizes="(min-width: 1280px) 600px, (min-width: 640px) 48vw, 84vw"
+                class="h-full w-full object-cover object-left-top"
+              />
+            )}
+          </div>
+          <h3 class="kop mt-5 text-[1.45rem] leading-tight text-zwart">{o.titel}</h3>
+          <p class="mt-2 max-w-md text-[16px] leading-relaxed text-grijs">{o.tekst}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Sectie>

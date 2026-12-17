@@ -4,6 +4,9 @@ import Nav from "../components/Nav.astro";
 import PageHero from "../components/PageHero.astro";
 import Pricing from "../components/Pricing.astro";
 import Principles from "../components/Principles.astro";
+import AllFeatures from "../components/AllFeatures.astro";
+import TimeCalculator from "../components/TimeCalculator.astro";
+import Faq from "../components/Faq.astro";
 import FaqBlock from "../components/FaqBlock.astro";
 import RelatedPages from "../components/RelatedPages.astro";
 import TrialForm from "../components/TrialForm.astro";
@@ -24,7 +27,7 @@ const vragen = [
   },
   {
     v: "Wat kost PlayerPath met spelerskaarten?",
-    a: "De basis kost 59 euro per maand en de spelerskaarten 15 euro per maand, samen 74 euro per maand exclusief btw. Wil je ook je eigen logo en kleuren, dan komt daar 15 euro bij. Een extra vestiging kost 25 euro per maand.",
+    a: "De basis kost 55 euro per maand en de spelerskaarten 15 euro per maand, samen 70 euro per maand exclusief btw. Wil je ook je eigen logo en kleuren, dan komt daar 15 euro bij. Een extra vestiging kost 25 euro per maand.",
   },
   {
     v: "Kan ik PlayerPath ook in België gebruiken?",
@@ -43,7 +46,7 @@ const vragen = [
 
 <Layout
   title="Tarieven voor voetbal- en keeperscholen | PlayerPath"
-  description="PlayerPath kost 59 euro per maand excl. btw. Spelerskaarten en eigen huisstijl zet je erbij voor 15 euro. Geen kosten per speler, maandelijks opzegbaar."
+  description="PlayerPath kost 55 euro per maand excl. btw. Spelerskaarten en eigen huisstijl zet je erbij voor 15 euro. Geen kosten per speler, maandelijks opzegbaar."
 >
   <Nav />
 
@@ -52,9 +55,9 @@ const vragen = [
       kruimel="Tarieven"
       eyebrow="Wat het kost"
       title="Tarieven voor voetbal- en keeperscholen"
-      intro="Eén basis voor 59 euro per maand, hoeveel spelers je ook hebt. Wat je extra wilt, zet je er los bij. Geen kosten per speler, geen opstartkosten, maandelijks opzegbaar."
+      intro="Eén basis voor 55 euro per maand, hoeveel spelers je ook hebt. Wat je extra wilt, zet je er los bij. Geen kosten per speler, geen opstartkosten, maandelijks opzegbaar."
       punten={[
-        "Basis 59 euro per maand",
+        "Basis 55 euro per maand",
         "Spelerskaarten 15 euro per maand",
         "Eigen logo en kleuren 15 euro per maand",
         "Extra vestiging 25 euro per maand",
@@ -62,9 +65,12 @@ const vragen = [
     />
 
     <Pricing />
+    <AllFeatures />
+    <TimeCalculator />
     <Principles />
 
     <FaqBlock titel="Vragen over de prijs" vragen={vragen} />
+    <Faq schema={false} />
 
     <RelatedPages
       items={[

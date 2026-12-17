@@ -1,0 +1,36 @@
+---
+// Elke sectie op de homepage heeft dezelfde opbouw, naar voorbeeld van
+// zbnridderkerk.nl: klein label, kop links, korte alinea rechts, daaronder
+// de inhoud. Het groene streepje voor het label is het ene accent per sectie.
+interface Props {
+  id: string;
+  label: string;
+  titel: string;
+  tekst: string;
+  /** Lichtgrijze band in plaats van wit. */
+  band?: boolean;
+}
+
+const { id, label, titel, tekst, band = false } = Astro.props;
+---
+
+<section id={id} class={`${band ? "bg-band" : "bg-papier"} py-16 sm:py-24 lg:py-28`}>
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end lg:gap-16">
+      <div>
+        <p class="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-zwart">
+          <span class="h-0.5 w-6 rounded-full bg-groen" aria-hidden="true"></span>
+          {label}
+        </p>
+        <h2 class="kop mt-4 text-balance text-[2.15rem] leading-[1] text-zwart sm:text-5xl lg:text-[3.4rem]">
+          {titel}
+        </h2>
+      </div>
+      <p class="max-w-md text-pretty text-[17px] leading-relaxed text-grijs lg:pb-1.5">{tekst}</p>
+    </div>
+
+    <div class="mt-10 sm:mt-14">
+      <slot />
+    </div>
+  </div>
+</section>
