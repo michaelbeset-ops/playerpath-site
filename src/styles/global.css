@@ -79,6 +79,9 @@
 }
 
 html {
+  /* Donker achter de pagina: bij overscrollen bovenin (iOS) en in de
+     statusbalk zie je de kleur van de kop, niet wit. */
+  background-color: var(--color-inkt);
   scroll-behavior: smooth;
   /* Ruimte zodat de sticky balk anchor-titels niet afdekt. */
   scroll-padding-top: 5rem;

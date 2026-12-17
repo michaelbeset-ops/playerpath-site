@@ -44,30 +44,34 @@ const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
       </a>
     </div>
 
-    <div class="rounded-[1.75rem] bg-band p-7 sm:p-10">
-      <h3 class="kop text-[1.6rem] leading-tight text-zwart">Uitbreidingen</h3>
-      <p class="mt-2 text-[16px] text-grijs">Zet ze erbij wanneer je eraan toe bent, en weer uit als je ze niet meer nodig hebt.</p>
+    <div class="flex flex-col">
+      <div class="flex items-end justify-between gap-6 px-1 pb-5 pt-2 lg:pt-4">
+        <div>
+          <h3 class="kop text-[1.6rem] leading-tight text-zwart">Uitbreidingen</h3>
+          <p class="mt-2 max-w-md text-[16px] leading-relaxed text-grijs">Zet ze erbij wanneer je eraan toe bent. Maandelijks aan en uit.</p>
+        </div>
+      </div>
 
-      <ul class="mt-7 border-t border-rand">
+      <ul class="grid flex-1 gap-3 lg:auto-rows-fr">
         {
           uitbreidingen.map((u) => (
-            <li class="flex flex-col gap-2 border-b border-rand py-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-              <div>
-                <p class="font-semibold text-zwart">{u.naam}</p>
-                <p class="mt-1 text-[15px] leading-relaxed text-grijs">{u.omschrijving}</p>
+            <li class="flex flex-col justify-between gap-4 rounded-[1.5rem] border border-rand bg-band p-6 sm:p-7">
+              <div class="flex items-start justify-between gap-5">
+                <h4 class="kop text-[1.25rem] leading-tight text-zwart">{u.naam}</h4>
+                <p class="shrink-0 text-right">
+                  <span class="kop block text-[1.6rem] leading-none text-zwart">+ &euro; {u.prijs}</span>
+                  <span class="mt-1.5 block text-[12px] text-grijs">{u.eenheid}</span>
+                </p>
               </div>
-              <p class="shrink-0 sm:text-right">
-                <span class="kop inline-block text-[1.5rem] leading-none text-zwart sm:block">+ &euro; {u.prijs}</span>
-                <span class="mt-1 inline-block text-[13px] text-grijs max-sm:ml-2 sm:block">{u.eenheid}</span>
-              </p>
+              <p class="max-w-sm text-[15px] leading-relaxed text-grijs">{u.omschrijving}</p>
             </li>
           ))
         }
       </ul>
 
-      <p class="mt-6 text-[15px] leading-relaxed text-grijs">
-        Voorbeeld: de basis met spelerskaarten kost &euro; {voorbeeld} per maand, excl. btw.{" "}
-        {!opTarieven && <a href={`${basis}/tarieven/`} class="font-semibold text-zwart underline decoration-rand underline-offset-4 hover:decoration-zwart">
+      <p class="mt-5 px-1 text-[15px] leading-relaxed text-grijs">
+        Voorbeeld: basis met spelerskaarten is &euro; {voorbeeld} per maand, excl. btw.{" "}
+        {!opTarieven && <a href={`${basis}/tarieven/`} class="inline-block py-1 font-semibold text-zwart underline decoration-groen underline-offset-4 hover:text-groen-tekst">
           Alle tarieven
         </a>}
       </p>
