@@ -1,208 +1,64 @@
 ---
 import { Image } from "astro:assets";
 import Sectie from "../Sectie.astro";
+import dashboard from "../../assets/uitsnedes/dashboard-boven.png";
 import inschrijven from "../../assets/screens/inschrijven-mobiel.png";
 import betalingen from "../../assets/uitsnedes/betalingen.png";
 import rooster from "../../assets/uitsnedes/rooster.png";
 import aanwezigheid from "../../assets/uitsnedes/aanwezigheid.png";
 
-// Vier onderdelen. Op een groot scherm klik je links een onderdeel aan en
-// verschijnt rechts het echte scherm, groot genoeg om te lezen. Op een
-// telefoon swipe je van links naar rechts langs de vier.
-// Zonder JavaScript blijft het eerste onderdeel gewoon staan.
-const onderdelen = [
-  {
-    id: "inschrijven",
-    titel: "Inschrijven",
-    tekst: "Ouders schrijven hun kind in via jouw eigen link en kiezen zelf het tarief. Jij keurt goed en de speler, het ouderaccount en het abonnement staan klaar.",
-    details: "Eigen inschrijflink · Automatische wachtlijst",
-    beeld: inschrijven,
-    alt: "Het inschrijfformulier van een voetbalschool op een telefoon",
-    telefoon: true,
-  },
-  {
-    id: "betalen",
-    titel: "Betalen",
-    tekst: "iDEAL voor eenmalig, automatische incasso voor abonnementen. Herinneringen gaan vanzelf en je ziet per speler wat binnen is en wat openstaat.",
-    details: "Via Mollie · Termijnen · Storno's herkend",
-    beeld: betalingen,
-    alt: "Het betalingenoverzicht in PlayerPath met ontvangen, openstaande en achterstallige bedragen",
-  },
-  {
-    id: "rooster",
-    titel: "Rooster",
-    tekst: "Eén rooster dat trainers en ouders allebei zien. Per groep, locatie en trainer, en wekelijks herhalen stel je één keer in.",
-    details: "Groepen · Locaties · Trainers",
-    beeld: rooster,
-    alt: "Het trainingsrooster in PlayerPath met de komende trainingen per groep",
-  },
-  {
-    id: "aanwezigheid",
-    titel: "Aanwezigheid",
-    tekst: "Afvinken op je telefoon, naast het veld. Ouders melden hun kind zelf af, dus je weet vooraf wie er komt.",
-    details: "Op de telefoon · Afmelden door ouders",
-    beeld: aanwezigheid,
-    alt: "Een training in PlayerPath met 8 van de 9 spelers aanwezig",
-  },
+// Een rustig raster van tegels. Eén grote tegel met het
+// dashboard, daaromheen vier tegels die elk één ding beloven.
+const tegels = [
+  { titel: "Inschrijvingen komen vanzelf binnen.", tekst: "Ouders schrijven in via je eigen link en rekenen meteen af.", beeld: inschrijven, alt: "Inschrijfformulier op een telefoon", telefoon: true },
+  { titel: "Het geld ook.", tekst: "iDEAL en automatische incasso. Herinneringen gaan vanzelf.", beeld: betalingen, alt: "Betalingenoverzicht" },
+  { titel: "Iedereen weet waar hij moet zijn.", tekst: "Eén rooster voor trainers en ouders, per groep en locatie.", beeld: rooster, alt: "Trainingsrooster" },
+  { titel: "Je weet vooraf wie er komt.", tekst: "Afvinken naast het veld. Ouders melden zelf af.", beeld: aanwezigheid, alt: "Aanwezigheid bij een training" },
 ];
-
-const nummer = (i: number) => String(i + 1).padStart(2, "0");
 ---
 
 <Sectie
   id="functies"
   label="Wat het regelt"
-  titel="Je hele administratie op één plek."
-  tekst="Alles wat je nu in Excel, WhatsApp en losse Tikkies doet. Inschrijven, betalen, rooster en aanwezigheid, zonder overtypen."
+  titel="Je school draait. Jij hoeft er niet achteraan."
+  tekst="Inschrijven, betalen, rooster en aanwezigheid lopen vanzelf. Jij opent één scherm en ziet hoe je school ervoor staat."
 >
-  <!-- Groot scherm: lijst links, scherm rechts -->
-  <div class="functies hidden gap-16 lg:grid lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)]">
-    <div role="tablist" aria-label="Onderdelen van PlayerPath" aria-orientation="vertical" class="border-t border-rand">
-      {
-        onderdelen.map((o, i) => (
-          <button
-            type="button"
-            role="tab"
-            id={`tab-${o.id}`}
-            aria-controls={`paneel-${o.id}`}
-            aria-selected={i === 0 ? "true" : "false"}
-            tabindex={i === 0 ? 0 : -1}
-            class="tab group relative block w-full border-b border-rand py-7 pl-16 pr-2 text-left"
-          >
-            <span class="tab-streep absolute bottom-[-1px] left-0 top-[-1px] w-[3px]" aria-hidden="true" />
-            <span class="tab-nummer kop absolute left-6 top-7 text-[1.05rem]">{nummer(i)}</span>
-            <span class="tab-titel kop block text-[1.75rem] leading-tight">{o.titel}</span>
-            <span class="tab-tekst mt-3 block text-[16px] leading-relaxed text-grijs">{o.tekst}</span>
-            <span class="tab-tekst mt-3 block text-[13px] font-semibold uppercase tracking-[0.08em] text-zwart/70">
-              {o.details}
-            </span>
-          </button>
-        ))
-      }
+  <div>
+    <div class="flex flex-col overflow-hidden rounded-[2rem] bg-inkt">
+      <div class="grid gap-8 p-7 sm:p-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-12 lg:p-12 lg:pr-0">
+        <div>
+          <p class="kop text-[1rem] text-groen">Je dashboard</p>
+          <h3 class="kop mt-3 text-[2rem] leading-[1.02] text-white sm:text-[2.6rem]">Eén scherm. Je hele school.</h3>
+          <p class="mt-4 max-w-sm text-[16px] leading-relaxed text-white/65">
+            Actieve spelers, wat er binnenkomt, wat openstaat en wie een rapport mist. Elke ochtend in één blik.
+          </p>
+        </div>
+        <div class="overflow-hidden rounded-[1.1rem] lg:rounded-r-none">
+          <Image src={dashboard} alt="Het dashboard van PlayerPath met spelers, rating, rapporten en omzet" widths={[640, 1100, 1600]} sizes="(min-width: 1024px) 760px, 92vw" class="h-auto w-full" />
+        </div>
+      </div>
     </div>
 
-    <div class="relative self-start rounded-[2rem] bg-inkt p-4 xl:p-5">
-      {
-        onderdelen.map((o, i) => (
-          <div
-            role="tabpanel"
-            id={`paneel-${o.id}`}
-            aria-labelledby={`tab-${o.id}`}
-            hidden={i !== 0}
-            class="paneel aspect-[4/3] overflow-hidden rounded-[1.35rem] bg-band"
-          >
-            {o.telefoon ? (
-              <div class="flex h-full justify-center bg-inkt-vlak px-10 pt-12">
-                <Image
-                  src={o.beeld}
-                  alt={o.alt}
-                  widths={[400, 800]}
-                  sizes="340px"
-                  class="h-auto w-[52%] self-start rounded-t-[1.5rem]"
-                />
+    <ul class="swipe -mx-5 mt-4 flex scroll-px-5 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:mt-5 sm:scroll-px-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-0">
+    {
+      tegels.map((t) => (
+        <li class="flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-[2rem] border border-rand bg-band sm:w-[60%] lg:w-auto">
+          <div class="p-7 sm:p-9">
+            <h3 class="kop text-[1.6rem] leading-[1.05] text-zwart sm:text-[1.9rem]">{t.titel}</h3>
+            <p class="mt-3 max-w-sm text-[16px] leading-relaxed text-grijs">{t.tekst}</p>
+          </div>
+          <div class="mt-auto h-56 overflow-hidden pl-7 sm:h-64 sm:pl-9">
+            {t.telefoon ? (
+              <div class="flex h-full justify-center pr-7 sm:pr-9">
+                <Image src={t.beeld} alt={t.alt} widths={[320, 640]} sizes="260px" class="h-auto w-[58%] max-w-[15rem] self-start rounded-t-[1.2rem] border border-b-0 border-rand" />
               </div>
             ) : (
-              <Image
-                src={o.beeld}
-                alt={o.alt}
-                widths={[800, 1200, 1600]}
-                sizes="(min-width: 1280px) 700px, 56vw"
-                class="h-full w-full object-cover object-left-top"
-              />
+              <Image src={t.beeld} alt={t.alt} widths={[480, 900]} sizes="(min-width: 1024px) 560px, 92vw" class="h-full w-full rounded-tl-[1.1rem] border-l border-t border-rand object-cover object-left-top" />
             )}
           </div>
-        ))
-      }
-    </div>
-  </div>
-
-  <!-- Telefoon en tablet: swipen langs de vier -->
-  <ul class="swipe -mx-5 flex scroll-px-5 snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:scroll-px-8 sm:px-8 lg:hidden">
-    {
-      onderdelen.map((o, i) => (
-        <li class="w-[86%] shrink-0 snap-start sm:w-[60%]">
-          <div class="rounded-[1.5rem] bg-inkt p-2.5">
-            <div class="aspect-square overflow-hidden rounded-[1.1rem] bg-band sm:aspect-[4/3]">
-              {o.telefoon ? (
-                <div class="flex h-full justify-center bg-inkt-vlak px-5 pt-6">
-                  <Image src={o.beeld} alt={o.alt} widths={[320, 640]} sizes="50vw" class="h-auto w-[68%] self-start rounded-t-[1.1rem] sm:w-[52%]" />
-                </div>
-              ) : (
-                <Image src={o.beeld} alt={o.alt} widths={[640, 960]} sizes="86vw" class="h-full w-full object-cover object-left-top" />
-              )}
-            </div>
-          </div>
-          <p class="kop mt-6 text-[1rem] text-groen-tekst">{nummer(i)}</p>
-          <h3 class="kop mt-1 text-[1.6rem] leading-tight text-zwart">{o.titel}</h3>
-          <p class="mt-2 text-[16px] leading-relaxed text-grijs">{o.tekst}</p>
         </li>
       ))
     }
-  </ul>
+    </ul>
+  </div>
 </Sectie>
-
-<style>
-  .tab {
-    cursor: pointer;
-  }
-  .tab-streep {
-    background: transparent;
-    transition: background-color 0.25s ease;
-  }
-  .tab-nummer {
-    color: var(--color-grijs);
-  }
-  .tab-titel {
-    color: var(--color-grijs);
-    transition: color 0.2s ease;
-  }
-  /* Alleen het gekozen onderdeel toont zijn uitleg; de rest blijft een rustige lijst. */
-  .tab-tekst {
-    display: none;
-  }
-  .tab:hover .tab-titel {
-    color: var(--color-zwart);
-  }
-  .tab[aria-selected="true"] .tab-streep {
-    background: var(--color-groen);
-  }
-  .tab[aria-selected="true"] .tab-nummer {
-    color: var(--color-groen-tekst);
-  }
-  .tab[aria-selected="true"] .tab-titel {
-    color: var(--color-zwart);
-  }
-  .tab[aria-selected="true"] .tab-tekst {
-    display: block;
-  }
-  .tab:focus-visible {
-    outline-offset: -2px;
-  }
-</style>
-
-<script>
-  const lijst = document.querySelector<HTMLElement>(".functies [role=tablist]");
-  if (lijst) {
-    const tabs = [...lijst.querySelectorAll<HTMLButtonElement>("[role=tab]")];
-    const kies = (doel: HTMLButtonElement) => {
-      for (const tab of tabs) {
-        const actief = tab === doel;
-        tab.setAttribute("aria-selected", String(actief));
-        tab.tabIndex = actief ? 0 : -1;
-        const paneel = document.getElementById(tab.getAttribute("aria-controls")!);
-        if (paneel) paneel.hidden = !actief;
-      }
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => kies(tab));
-      tab.addEventListener("keydown", (e) => {
-        const stap = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
-        if (!stap) return;
-        e.preventDefault();
-        const volgende = tabs[(i + stap + tabs.length) % tabs.length];
-        kies(volgende);
-        volgende.focus();
-      });
-    });
-  }
-</script>
