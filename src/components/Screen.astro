@@ -19,6 +19,9 @@ interface Props {
   eager?: boolean;
   sizes?: string;
   class?: string;
+  // Een uitsnede (4:3) die op mobiel in plaats van het hele scherm staat,
+  // zodat de tekst leesbaar blijft.
+  mobiel?: ImageMetadata;
 }
 
 const {
@@ -30,6 +33,7 @@ const {
   eager = false,
   sizes,
   class: extra = "",
+  mobiel,
 } = Astro.props;
 
 const bestanden = import.meta.glob<{ default: ImageMetadata }>(
@@ -71,8 +75,20 @@ const maten =
           sizes={maten}
           loading={eager ? "eager" : "lazy"}
           fetchpriority={eager ? "high" : "auto"}
-          class="block aspect-[16/10] w-full object-cover object-top"
+          class={`aspect-[16/10] w-full object-cover object-top ${mobiel ? "hidden sm:block" : "block"}`}
         />
+        {mobiel && (
+          <div class="aspect-[4/3] overflow-hidden sm:hidden">
+            <Image
+              src={mobiel}
+              alt={alt}
+              widths={[480, 900, 1300]}
+              sizes="125vw"
+              loading={eager ? "eager" : "lazy"}
+              class="block h-full w-[125%] max-w-none object-cover object-left-top"
+            />
+          </div>
+        )}
       </BrowserFrame>
     )
   ) : !optional ? (
