@@ -4,8 +4,9 @@ import Sectie from "../Sectie.astro";
 import handschoenen from "../../assets/sfeer/keepershandschoenen.jpg";
 
 // Waar de aanvragen heen gaan. We versturen via FormSubmit: geen account
-// nodig, het adres is bij de eerste aanvraag eenmalig bevestigd.
-const ontvanger = "michael.beset@gmail.com";
+// nodig. Bij de eerste aanvraag stuurt FormSubmit een bevestigingsmail naar
+// dit adres; pas na die klik komen aanvragen binnen.
+const ontvanger = "info@playerpath.nl";
 const endpoint = `https://formsubmit.co/${ontvanger}`;
 
 const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
