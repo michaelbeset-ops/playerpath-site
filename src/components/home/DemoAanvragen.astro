@@ -1,5 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import Sectie from "../Sectie.astro";
+import handschoenen from "../../assets/sfeer/keepershandschoenen.jpg";
 
 // Waar de aanvragen heen gaan. We versturen via FormSubmit: geen account
 // nodig, het adres is bij de eerste aanvraag eenmalig bevestigd.
@@ -9,10 +11,13 @@ const endpoint = `https://formsubmit.co/${ontvanger}`;
 const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
 const bedankt = new URL(`${basis}/bedankt/`, Astro.site ?? "http://localhost:4321").href;
 
-const verwachting = [
-  "Een demo met jouw eigen groepen en tarieven",
-  "Geen opstartkosten, maandelijks opzegbaar",
-  "Hulp bij het overzetten van je administratie",
+// Zo start je: drie stappen, op een foto naast het formulier. Vroeger een
+// eigen sectie; hier staat het waar iemand de beslissing neemt.
+// Foto: soonita omar via Unsplash (Unsplash License), unsplash.com/photos/Wtx4cku85Pg.
+const stappen = [
+  { titel: "Zet je school op", tekst: "Groepen, locaties, trainers en tarieven. Lijsten in Excel zetten we voor je om." },
+  { titel: "Deel je inschrijflink", tekst: "Ouders schrijven in en rekenen direct af. Vol is vol, de rest komt op de wachtlijst." },
+  { titel: "Volg elke speler", tekst: "Aanwezigheid afvinken en een rapport invullen, op het veld." },
 ];
 
 const veld =
@@ -26,19 +31,40 @@ const veld =
   tekst="Laat je gegevens achter. We plannen een demo waarin je ziet hoe jouw groepen, tarieven en spelers er straks uitzien."
   toon="donker"
 >
-  <div class="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-    <div class="lg:pt-2">
-      <ol class="border-t border-inkt-rand">
-        {
-          verwachting.map((punt, i) => (
-            <li class="flex gap-4 border-b border-inkt-rand py-5 text-[16px] text-white">
-              <span class="kop w-7 shrink-0 text-groen">{String(i + 1).padStart(2, "0")}</span>
-              {punt}
-            </li>
-          ))
-        }
-      </ol>
-      <p class="mt-7 text-[15px] leading-relaxed text-white/65">
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
+    <div class="flex flex-col gap-7">
+      <div id="hoe-het-werkt" class="flex scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] border border-inkt-rand bg-inkt-vlak">
+        <div class="h-48 shrink-0 overflow-hidden sm:h-56 lg:h-44">
+          <Image
+            src={handschoenen}
+            alt="Keepershandschoenen op het gras naast het doel"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 440px, 92vw"
+            class="h-full w-full object-cover object-[50%_45%]"
+          />
+        </div>
+        <div class="flex flex-1 flex-col justify-end p-7 sm:p-9">
+          <p class="flex items-center gap-3 text-[12px] font-semibold uppercase tracking-[0.16em] text-white/80">
+            <span class="h-0.5 w-7 rounded-full bg-groen" aria-hidden="true"></span>
+            Zo start je
+          </p>
+          <h3 class="kop mt-4 text-[2rem] leading-[1.02] text-white sm:text-[2.4rem]">In drie stappen live.</h3>
+          <ol class="mt-7 border-t border-white/20">
+            {
+              stappen.map((stap, i) => (
+                <li class="flex gap-4 border-b border-white/20 py-4">
+                  <span class="kop w-7 shrink-0 text-[1.05rem] text-groen">{String(i + 1).padStart(2, "0")}</span>
+                  <span>
+                    <span class="kop block text-[1.15rem] leading-tight text-white">{stap.titel}</span>
+                    <span class="mt-1 block text-[15px] leading-relaxed text-white/75">{stap.tekst}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+      <p class="text-[15px] leading-relaxed text-white/65">
         Liever direct contact? Mail{" "}
         <a href="mailto:info@sitefront.nl" class="font-semibold text-white underline decoration-groen underline-offset-4 hover:text-groen">info@sitefront.nl</a>{" "}
         of bel{" "}
@@ -46,7 +72,7 @@ const veld =
       </p>
     </div>
 
-    <form id="demoformulier" class="rounded-[1.75rem] bg-papier p-6 sm:p-10" action={endpoint} method="POST">
+    <form id="demoformulier" class="self-start rounded-[1.75rem] bg-papier p-6 sm:p-10" action={endpoint} method="POST">
       <!-- Instellingen voor FormSubmit; de bezoeker ziet hier niets van. -->
       <input type="hidden" name="_subject" value="Nieuwe demo-aanvraag via playerpath.nl" />
       <input type="hidden" name="_template" value="table" />

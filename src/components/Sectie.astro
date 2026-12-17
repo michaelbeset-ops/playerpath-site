@@ -21,7 +21,7 @@ const donker = toon === "donker";
 const achtergrond = { wit: "bg-papier", band: "bg-band", donker: "bg-inkt" }[toon];
 ---
 
-<section id={id} class={`${achtergrond} py-20 sm:py-28 lg:py-32`} data-toon={toon}>
+<section id={id} class={`${achtergrond} py-16 sm:py-24 lg:py-28`} data-toon={toon}>
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-20">
       <div>
@@ -36,7 +36,7 @@ const achtergrond = { wit: "bg-papier", band: "bg-band", donker: "bg-inkt" }[too
       <p class={`max-w-md text-pretty text-[17px] leading-relaxed lg:pb-2 ${donker ? "text-white/70" : "text-grijs"}`}>{tekst}</p>
     </div>
 
-    <div class="mt-12 sm:mt-16 lg:mt-20">
+    <div class="mt-10 sm:mt-12 lg:mt-14">
       <slot />
     </div>
   </div>
