@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // De site draait op zijn eigen domein, dus geen basispad meer.
 // Het bestand public/CNAME vertelt GitHub Pages welk domein dat is.
-const laatstGewijzigd = '2026-12-16';
+const laatstGewijzigd = '2026-12-22';
 
 export default defineConfig({
   site: 'https://playerpath.nl',
