@@ -1,6 +1,6 @@
 # PlayerPath
 
-> PlayerPath is software voor keeperscholen en voetbalscholen in Nederland en Vlaanderen: online inschrijven, automatische incasso, rooster, aanwezigheid en spelersrapporten, met een spelerskaart als uitbreiding. Een product van Sitefront (Dordrecht, KvK 42057398), gemaakt door Michael Beset.
+> PlayerPath is software voor keeperscholen en voetbalscholen in Nederland en Vlaanderen: online inschrijven, automatische incasso, rooster, aanwezigheid en spelersrapporten, met een spelerskaart als uitbreiding. Een product van Sitefront (Dordrecht, KvK 42259694), gemaakt door Michael Beset.
 
 ## Prijzen (per maand, exclusief btw)
 
