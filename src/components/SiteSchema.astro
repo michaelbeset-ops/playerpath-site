@@ -46,17 +46,16 @@ const schema = {
         addressRegion: "Zuid-Holland",
         addressCountry: "NL",
       },
-      // PlayerPath wordt gemaakt en geleverd door Sitefront. Het KvK-nummer
-      // hoort bij die onderneming, niet bij het product.
+      // Het KvK-nummer is van PlayerPath zelf, niet van Sitefront.
+      identifier: {
+        "@type": "PropertyValue",
+        propertyID: "KvK",
+        value: "42259694",
+      },
       parentOrganization: {
         "@type": "Organization",
         name: "Sitefront",
         url: "https://sitefront.nl",
-        identifier: {
-          "@type": "PropertyValue",
-          propertyID: "KvK",
-          value: "42057398",
-        },
       },
       contactPoint: [
         {
