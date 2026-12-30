@@ -1,17 +1,14 @@
 ---
 import Artikel from "../../components/Artikel.astro";
-import { basis, uitbreidingen } from "../../data/prijzen";
-
-const [kaarten, huisstijl, vestiging] = uitbreidingen;
 ---
 
 <Artikel
   title="Wat kost software voor een voetbalschool? | PlayerPath"
-  description="Wat betaal je voor software voor een voetbal- of keeperschool? De prijsmodellen, de verborgen kosten en een rekenvoorbeeld met PlayerPath."
+  description="Wat betaal je voor software voor een voetbal- of keeperschool? De prijsmodellen, de verborgen kosten en hoe PlayerPath rekent."
   kop="Wat kost software voor een voetbalschool?"
   kruimel="Wat kost software"
   datum="2026-12-16"
-  antwoord={`Software voor een voetbal- of keeperschool kost meestal een vast bedrag per maand, een bedrag per lid, of een combinatie met transactiekosten. PlayerPath kost ${basis.prijs} euro per maand exclusief btw voor de hele administratie, hoeveel spelers je ook hebt. Spelerskaarten zet je erbij voor ${kaarten.prijs} euro per maand.`}
+  antwoord="Software voor een voetbal- of keeperschool kost meestal een vast bedrag per maand, een bedrag per lid, of een combinatie met transactiekosten. PlayerPath rekent één vast bedrag per maand, hoeveel spelers je ook hebt. De prijs is op aanvraag."
   secties={[
     {
       titel: "De drie manieren waarop software geld vraagt",
@@ -25,25 +22,16 @@ const [kaarten, huisstijl, vestiging] = uitbreidingen;
       ],
     },
     {
-      titel: "Wat PlayerPath kost",
+      titel: "Hoe PlayerPath rekent",
       alineas: [
-        `PlayerPath werkt met één vaste basis en losse uitbreidingen. De basis kost ${basis.prijs} euro per maand exclusief btw. Daarin zit alles wat je nodig hebt om je school te runnen: online inschrijven, iDEAL en automatische incasso, facturen en herinneringen, ledenbeheer, het rooster, aanwezigheid en mededelingen aan ouders.`,
+        "PlayerPath werkt met één vaste basis en losse uitbreidingen: spelerskaarten, je eigen logo en kleuren en extra vestigingen. De prijs is op aanvraag. In de basis zit alles wat je nodig hebt om je school te runnen: online inschrijven, iDEAL en automatische incasso, facturen en herinneringen, ledenbeheer, het rooster, aanwezigheid en mededelingen aan ouders.",
         "Er zijn geen kosten per speler, geen opstartkosten en geen jaarcontract. Je zegt maandelijks op.",
       ],
-      tabel: {
-        kop: ["Onderdeel", "Prijs per maand, excl. btw"],
-        rijen: [
-          [basis.naam, `${basis.prijs} euro`],
-          [`Uitbreiding ${kaarten.naam.toLowerCase()}`, `${kaarten.prijs} euro`],
-          [`Uitbreiding ${huisstijl.naam.toLowerCase()}`, `${huisstijl.prijs} euro`],
-          [vestiging.naam, `${vestiging.prijs} euro per vestiging`],
-        ],
-      },
     },
     {
-      titel: "Rekenvoorbeeld voor een school met 80 spelers",
+      titel: "Wat er gebeurt als je school groeit",
       alineas: [
-        `Een keeperschool met 80 spelers die de basis en de spelerskaarten gebruikt, betaalt ${basis.prijs + kaarten.prijs} euro per maand exclusief btw. Groeit die school naar 160 spelers, dan blijft dat bedrag gelijk. Bij een prijs per speler zou de rekening in dezelfde situatie verdubbelen.`,
+        "Groeit je school van 80 naar 160 spelers, dan blijft je maandbedrag bij PlayerPath gelijk. Bij een prijs per speler zou de rekening in dezelfde situatie verdubbelen.",
         "Daar komen de kosten van de betaalprovider bij. Betalingen in PlayerPath lopen via Mollie, en Mollie rekent per transactie een bedrag dat afhangt van de betaalmethode. Die kosten staan los van het maandbedrag van PlayerPath.",
       ],
     },
@@ -71,11 +59,11 @@ const [kaarten, huisstijl, vestiging] = uitbreidingen;
   vragen={[
     {
       v: "Zijn de prijzen van PlayerPath inclusief btw?",
-      a: "Nee, alle bedragen zijn exclusief btw. Een voetbalschool is een onderneming en trekt de btw meestal af.",
+      a: "Nee, we noemen prijzen exclusief btw. Een voetbalschool is een onderneming en trekt de btw meestal af.",
     },
     {
       v: "Betaal ik meer als mijn school groeit?",
-      a: `Nee. De basis kost ${basis.prijs} euro per maand, ongeacht het aantal spelers. Alleen een extra vestiging kost ${vestiging.prijs} euro per maand extra.`,
+      a: "Nee. Je betaalt één bedrag per maand, ongeacht het aantal spelers. Alleen voor een extra vestiging komt er iets bij.",
     },
     {
       v: "Kan ik de spelerskaarten later toevoegen?",
@@ -83,7 +71,7 @@ const [kaarten, huisstijl, vestiging] = uitbreidingen;
     },
   ]}
   verder={[
-    { titel: "Tarieven", tekst: "Alle prijzen en uitbreidingen op een rij.", href: "/tarieven/" },
+    { titel: "Tarieven", tekst: "De basis en alle uitbreidingen op een rij.", href: "/tarieven/" },
     {
       titel: "Contributie innen met incasso",
       tekst: "Zo regel je automatische incasso voor je voetbalschool.",

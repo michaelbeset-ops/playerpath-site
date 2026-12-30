@@ -4,7 +4,6 @@ import Layout from "../../layouts/Layout.astro";
 import Sectie from "../../components/Sectie.astro";
 import Demo from "../../components/voor/Demo.astro";
 import hero from "../../assets/hero/keeperstraining.jpg";
-import { basis as pakket } from "../../data/prijzen";
 
 // De pagina achter de link die een school via WhatsApp of mail krijgt:
 // /voor/?code-van-de-school. Bewust geen websitemenu: elke stap is een eigen
@@ -126,7 +125,7 @@ const team = [
     </div>
 
     <div data-scherm="proberen" hidden>
-    <Sectie id="proberen" label="Stap 3 van 3" titel="Twee weken gratis, met je eigen groepen." tekst={`Bevalt het, dan kost het € ${pakket.prijs} per maand excl. btw. Geen opstartkosten, geen kosten per speler en per maand opzegbaar.`}>
+    <Sectie id="proberen" label="Stap 3 van 3" titel="Twee weken gratis, met je eigen groepen." tekst="Bevalt het, dan spreken we samen een prijs af. Geen opstartkosten, geen kosten per speler en per maand opzegbaar.">
       <div class="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
         <a id="appknop" href={app} class={groen}>App ons</a>
         <a href="tel:+31643125245" class="inline-flex min-h-[3.25rem] items-center justify-center rounded-full border border-zwart px-7 text-[16px] font-semibold text-zwart transition-colors hover:bg-band">Bel 06 43 12 52 45</a>
