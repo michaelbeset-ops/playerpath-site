@@ -2,8 +2,8 @@
 import Sectie from "../Sectie.astro";
 import { basis as pakket, uitbreidingen } from "../../data/prijzen";
 
-// Eén basis en losse uitbreidingen. Bedragen komen uit src/data/prijzen.ts,
-// zodat homepage, tarievenpagina en de gegevens voor Google gelijk lopen.
+// Eén basis en losse uitbreidingen, prijs op aanvraag. De inhoud komt uit
+// src/data/prijzen.ts, zodat homepage en tarievenpagina gelijk lopen.
 interface Props {
   tekst?: string;
 }
@@ -12,7 +12,6 @@ const {
 } = Astro.props;
 
 const opTarieven = Astro.url.pathname.replace(/\/$/, "").endsWith("/tarieven");
-const voorbeeld = pakket.prijs + uitbreidingen[0].prijs;
 const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
@@ -27,9 +26,9 @@ const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
       <h3 class="kop text-[1.6rem] leading-tight text-white">{pakket.naam}</h3>
       <p class="mt-2 text-[16px] text-white/65">{pakket.omschrijving}</p>
 
-      <p class="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <span class="kop text-[4rem] leading-none text-white sm:text-[5rem]">&euro; {pakket.prijs}</span>
-        <span class="text-[15px] text-white/65">per maand, excl. btw</span>
+      <p class="mt-7">
+        <span class="kop block text-[2.75rem] leading-none text-white sm:text-[3.75rem]">Op aanvraag</span>
+        <span class="mt-3 block text-[15px] text-white/65">Vertel ons over je school, dan hoor je wat het kost.</span>
       </p>
 
       <ul class="mt-9 grid border-t border-inkt-rand text-[15px] text-white/90 sm:grid-cols-2 sm:gap-x-8">
@@ -40,7 +39,7 @@ const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
         href={`${basis}/#proef-aanvragen`}
         class="mt-9 inline-flex h-[3.25rem] items-center justify-center rounded-full bg-groen px-7 text-[16px] font-semibold text-zwart transition-colors hover:bg-groen-hover"
       >
-        Plan een demo
+        Vraag je prijs aan
       </a>
     </div>
 
@@ -55,26 +54,19 @@ const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
       <ul class="grid flex-1 gap-3 lg:auto-rows-fr">
         {
           uitbreidingen.map((u) => (
-            <li class="flex flex-col justify-between gap-4 rounded-[1.5rem] border border-rand bg-band p-6 sm:p-7">
-              <div class="flex items-start justify-between gap-5">
-                <h4 class="kop text-[1.25rem] leading-tight text-zwart">{u.naam}</h4>
-                <p class="shrink-0 text-right">
-                  <span class="kop block text-[1.6rem] leading-none text-zwart">+ &euro; {u.prijs}</span>
-                  <span class="mt-1.5 block text-[12px] text-grijs">{u.eenheid}</span>
-                </p>
-              </div>
+            <li class="flex flex-col justify-center gap-3 rounded-[1.5rem] border border-rand bg-band p-6 sm:p-7">
+              <h4 class="kop text-[1.25rem] leading-tight text-zwart">{u.naam}</h4>
               <p class="max-w-sm text-[15px] leading-relaxed text-grijs">{u.omschrijving}</p>
             </li>
           ))
         }
       </ul>
 
-      <p class="mt-5 px-1 text-[15px] leading-relaxed text-grijs">
-        Voorbeeld: basis met spelerskaarten is &euro; {voorbeeld} per maand, excl. btw.{" "}
-        {!opTarieven && <a href={`${basis}/tarieven/`} class="inline-block py-1 font-semibold text-zwart underline decoration-groen underline-offset-4 hover:text-groen-tekst">
-          Alle tarieven
-        </a>}
-      </p>
+      {!opTarieven && <p class="mt-5 px-1 text-[15px] leading-relaxed text-grijs">
+        <a href={`${basis}/tarieven/`} class="inline-block py-1 font-semibold text-zwart underline decoration-groen underline-offset-4 hover:text-groen-tekst">
+          Bekijk alles wat erin zit
+        </a>
+      </p>}
     </div>
   </div>
 </Sectie>

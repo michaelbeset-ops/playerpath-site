@@ -1,12 +1,9 @@
-// Prijzen van PlayerPath, excl. btw. Basis naar 70 euro op 22-12-2026;
-// uitbreidingen ongewijzigd sinds 16-12-2026:
-// één basispakket plus losse uitbreidingen.
-// Alles wat een prijs toont (tarieven, vragen, gegevens voor Google) leest
-// van hier, zodat een prijswijziging maar op één plek hoeft.
+// De basis en de uitbreidingen van PlayerPath. Prijzen zijn sinds
+// 30-12-2026 op aanvraag: er staat bewust nergens op de site een bedrag.
+// Alles wat het aanbod toont leest van hier.
 
 export const basis = {
   naam: "PlayerPath Basis",
-  prijs: 70,
   omschrijving: "Alles om je school te runnen, zonder Excel en losse appjes.",
   punten: [
     "Online inschrijven met je eigen link",
@@ -25,8 +22,6 @@ export const uitbreidingen = [
   {
     id: "spelerskaarten",
     naam: "Spelerskaarten",
-    prijs: 15,
-    eenheid: "per maand",
     omschrijving: "Een kaart met levels en badges die meegroeit met elk rapport, voor de speler en zijn ouders.",
     punten: [
       "Spelerskaart met levels en badges",
@@ -38,19 +33,13 @@ export const uitbreidingen = [
   {
     id: "huisstijl",
     naam: "Eigen logo en kleuren",
-    prijs: 15,
-    eenheid: "per maand",
     omschrijving: "PlayerPath onder de naam van je eigen school.",
     punten: ["Je logo en merkkleur", "Je eigen domein", "Mails uit naam van je school"],
   },
   {
     id: "vestigingen",
     naam: "Extra vestiging",
-    prijs: 25,
-    eenheid: "per vestiging per maand",
     omschrijving: "Meerdere locaties of scholen onder één account.",
     punten: ["Eén account voor al je vestigingen"],
   },
 ] as const;
-
-export const spelerskaartenPrijs = uitbreidingen[0].prijs;

@@ -96,26 +96,9 @@ const schema = {
       url: `${thuis}/`,
       description: omschrijving,
       publisher: { "@id": `${thuis}/#organisatie` },
-      offers: [
-        {
-          "@type": "Offer",
-          name: basis.naam,
-          price: String(basis.prijs),
-          priceCurrency: "EUR",
-          url: `${thuis}/tarieven/`,
-          eligibleRegion: landen,
-          description: `Per maand, exclusief btw. ${basis.punten.join(", ")}.`,
-        },
-        ...uitbreidingen.map((u) => ({
-          "@type": "Offer",
-          name: `Uitbreiding ${u.naam.toLowerCase()}`,
-          price: String(u.prijs),
-          priceCurrency: "EUR",
-          url: `${thuis}/tarieven/`,
-          eligibleRegion: landen,
-          description: `${u.eenheid.charAt(0).toUpperCase()}${u.eenheid.slice(1)}, exclusief btw, bovenop de basis. ${u.omschrijving}`,
-        })),
-      ],
+      // Geen offers: de prijs is op aanvraag, en een aanbod zonder bedrag
+      // is voor Google ongeldig.
+      featureList: [...basis.punten, ...uitbreidingen.map((u) => `Uitbreiding ${u.naam.toLowerCase()}`)],
     },
   ],
 };
