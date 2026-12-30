@@ -19,8 +19,8 @@ const stappen = [
   { id: "proberen", kort: "Proberen", titel: "Probeer het gratis", uitleg: "Twee weken lang" },
 ];
 const team = [
-  { naam: "Michael Beset", rol: "Bouwt PlayerPath", linkedin: "https://www.linkedin.com/in/michael-beset-25822240a/", tekst: "Student ondernemerschap aan Avans Hogeschool. Met zijn bedrijf Sitefront maakt hij software en websites. Mis je iets in PlayerPath, dan heb je hem direct aan de lijn." },
-  { naam: "Mika van Dooremalen", rol: "Keeperstrainer", linkedin: "https://www.linkedin.com/in/mika-van-dooremalen-9525961b7/", tekst: "Student rechten aan de Erasmus Universiteit en zelf keeperstrainer. Hij weet hoeveel tijd er gaat zitten in aanmeldingen, betalingen en roosters." },
+  { naam: "Michael Beset", rol: "Student ondernemerschap", linkedin: "https://www.linkedin.com/in/michael-beset-25822240a/" },
+  { naam: "Mika van Dooremalen", rol: "Keeperstrainer en student rechten", linkedin: "https://www.linkedin.com/in/mika-van-dooremalen-9525961b7/" },
 ];
 ---
 
@@ -95,22 +95,30 @@ const team = [
     </div>
 
     <div data-scherm="over-ons" hidden>
-    <Sectie id="over-ons" label="Over ons" titel="Dit zijn wij, twee jonge ondernemers." tekst="We zijn Michael en Mika, allebei student. Mika staat zelf als keeperstrainer op het veld, Michael bouwt de software. Samen maken we PlayerPath." toon="band">
+    <Sectie id="over-ons" label="Over ons" titel="Wij zijn Michael en Mika." tekst="Twee jonge ondernemers uit Dordrecht. We studeren nog en runnen samen PlayerPath." toon="band">
       <!-- De foto van de oprichters staat bewust niet op de site of in de repo.
            Alleen wie een geldige persoonlijke link opent, krijgt hem te zien:
            /voor/foto.bin is versleuteld en de sleutel zit bij de schoolnaam. -->
       <div id="team">
         <img id="teamfoto" hidden alt="Michael en Mika, de oprichters van PlayerPath, samen aan tafel op het strand" width="1397" height="873" class="aspect-[8/5] w-full rounded-[1.75rem] bg-inkt object-cover" />
-        <ul class="border-y border-rand">
-          {team.map((p) => (
-            <li class="border-rand py-6 lg:py-8">
-              <h3 class="kop text-[1.6rem] leading-tight text-zwart">{p.naam}</h3>
-              <p class="mt-1 text-[15px] font-semibold text-groen-tekst">{p.rol}</p>
-              <p class="mt-2 max-w-md text-[16px] leading-relaxed text-grijs">{p.tekst}</p>
-              <a href={p.linkedin} target="_blank" rel="noopener" class="mt-2 inline-block py-2 text-[15px] font-semibold text-zwart underline decoration-groen underline-offset-4 hover:text-groen-tekst">{p.naam.split(" ")[0]} op LinkedIn</a>
-            </li>
-          ))}
-        </ul>
+        <div>
+          <div class="max-w-xl space-y-4 text-[17px] leading-relaxed text-zwart sm:text-[18px]">
+            <p>Mika staat zelf als keeperstrainer op het veld. Daar zie je hoeveel tijd er gaat zitten in appjes over aanmeldingen, lijstjes bijhouden en achter betalingen aan gaan.</p>
+            <p>Dat kan makkelijker, dachten we. Daarom zijn we samen PlayerPath begonnen, zodat trainers bezig kunnen zijn met trainen.</p>
+            <p>We zijn met z&rsquo;n twee&euml;n, dus je krijgt altijd een van ons aan de lijn. Loop je ergens tegenaan of mis je iets, dan horen we het graag.</p>
+          </div>
+          <ul class="mt-8 border-y border-rand">
+            {team.map((p) => (
+              <li class="flex items-center justify-between gap-5 border-rand py-4">
+                <div>
+                  <h3 class="kop text-[1.3rem] leading-tight text-zwart">{p.naam}</h3>
+                  <p class="mt-0.5 text-[15px] text-grijs">{p.rol}</p>
+                </div>
+                <a href={p.linkedin} target="_blank" rel="noopener" aria-label={`${p.naam} op LinkedIn`} class="shrink-0 py-2 text-[15px] font-semibold text-zwart underline decoration-groen underline-offset-4 hover:text-groen-tekst">LinkedIn</a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <a href="#demo" class="mt-10 inline-flex min-h-[3.25rem] items-center justify-center gap-3 rounded-full bg-inkt px-7 py-3 text-[16px] font-semibold text-white transition-colors hover:bg-inkt-vlak sm:mt-14">Open de demo</a>
     </Sectie>
@@ -217,8 +225,6 @@ const team = [
   #team li + li { border-top-width: 1px; }
   #team.met-foto { display: grid; gap: 2.25rem; }
   @media (min-width: 1024px) {
-    #team:not(.met-foto) ul { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
-    #team:not(.met-foto) li + li { border-top-width: 0; }
-    #team.met-foto { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: center; gap: 4rem; }
+    #team.met-foto { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 4rem; }
   }
 </style>
