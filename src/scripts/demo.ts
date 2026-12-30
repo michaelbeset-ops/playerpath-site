@@ -261,7 +261,6 @@ export function zetSchool(naam: string) {
 
 export function startDemo() {
   const demo = document.getElementById("demo")!;
-  let opener: HTMLElement | null = null;
   const pagina = [...document.body.children].filter((el): el is HTMLElement => el instanceof HTMLElement && !el.contains(demo) && el.tagName !== "SCRIPT");
 
   const wissel = () => {
@@ -274,18 +273,14 @@ export function startDemo() {
     if (open) {
       tel("demo");
       teken(true);
-    } else opener?.focus({ preventScroll: true });
+    }
   };
   // De demo hangt aan #demo in het adres, zodat de terugknop van de telefoon
   // hem sluit in plaats van de hele pagina te verlaten.
-  document.addEventListener("click", (e) => {
-    const link = (e.target as HTMLElement).closest<HTMLElement>('a[href="#demo"]');
-    if (link) opener = link;
-  });
   window.addEventListener("hashchange", wissel);
   const sluit = () => {
-    history.replaceState(null, "", location.pathname + location.search);
-    wissel();
+    // Klaar met kijken: door naar de laatste stap.
+    location.replace("#proberen");
   };
   demo.addEventListener("click", (e) => {
     const doel = e.target as HTMLElement;
