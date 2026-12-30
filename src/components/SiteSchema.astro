@@ -30,7 +30,7 @@ const schema = {
       email: "info@playerpath.nl",
       telephone: "+31643125245",
       foundingDate: "2026",
-      founder: { "@id": `${thuis}/over-ons/#michael` },
+      founder: [{ "@id": `${thuis}/over-ons/#michael` }, { "@type": "Person", "@id": `${thuis}/over-ons/#mika`, name: "Mika van Dooremalen", jobTitle: "Oprichter en keeperstrainer" }],
       areaServed: landen,
       knowsAbout: [
         "Software voor voetbalscholen",
@@ -72,7 +72,7 @@ const schema = {
       "@type": "Person",
       "@id": `${thuis}/over-ons/#michael`,
       name: "Michael Beset",
-      jobTitle: "Oprichter en ontwikkelaar",
+      jobTitle: "Oprichter",
       worksFor: { "@id": `${thuis}/#organisatie` },
       url: `${thuis}/over-ons/`,
     },

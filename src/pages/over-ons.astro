@@ -21,21 +21,33 @@ const schema = {
   name: "Over PlayerPath",
   inLanguage: "nl",
   about: { "@id": `${thuis}/#organisatie` },
-  mainEntity: {
+  mainEntity: [
+   {
     "@type": "Person",
     "@id": `${thuis}/over-ons/#michael`,
     name: "Michael Beset",
-    jobTitle: "Oprichter en ontwikkelaar",
+    jobTitle: "Oprichter",
     worksFor: { "@id": `${thuis}/#organisatie` },
     affiliation: { "@type": "Organization", name: "Sitefront", url: "https://sitefront.nl" },
+    sameAs: ["https://www.linkedin.com/in/michael-beset-25822240a/"],
     address: { "@type": "PostalAddress", addressLocality: "Dordrecht", addressCountry: "NL" },
-  },
+   },
+   {
+    "@type": "Person",
+    "@id": `${thuis}/over-ons/#mika`,
+    name: "Mika van Dooremalen",
+    jobTitle: "Oprichter en keeperstrainer",
+    worksFor: { "@id": `${thuis}/#organisatie` },
+    sameAs: ["https://www.linkedin.com/in/mika-van-dooremalen-9525961b7/"],
+    address: { "@type": "PostalAddress", addressLocality: "Dordrecht", addressCountry: "NL" },
+   },
+  ],
 };
 ---
 
 <Layout
   title="Over PlayerPath: wie erachter zit | PlayerPath"
-  description="PlayerPath is gemaakt door Michael Beset van Sitefront in Dordrecht, samen met keeper- en voetbalscholen. Lees waarom en hoe we het bouwen."
+  description="PlayerPath is van Michael Beset en Mika van Dooremalen, twee jonge ondernemers uit Dordrecht. Lees hoe het idee in de praktijk ontstond."
 >
   <Nav />
 
@@ -44,12 +56,12 @@ const schema = {
       kruimel="Over ons"
       eyebrow="Over PlayerPath"
       title="Software gebouwd met voetbalscholen, niet ervoor bedacht"
-      intro="PlayerPath is gemaakt door Michael Beset van Sitefront, een softwarebedrijf uit Dordrecht. Het is gebouwd voor eigenaren van keeper- en voetbalscholen in Nederland en Vlaanderen, en het groeit mee met wat zij in de praktijk tegenkomen."
+      intro="Wij zijn Michael Beset en Mika van Dooremalen, twee jonge ondernemers uit Dordrecht. PlayerPath is er voor keeper- en voetbalscholen in Nederland en Vlaanderen, en groeit mee met wat zij in de praktijk tegenkomen."
       punten={[
-        "Gemaakt in Dordrecht door Sitefront",
+        "Ontstaan in de praktijk",
         "Voor keeper- en voetbalscholen in Nederland en Vlaanderen",
         "Volledig Nederlandstalig",
-        "Direct contact met de maker",
+        "Direct contact met de oprichters",
       ]}
     />
 
@@ -65,10 +77,11 @@ const schema = {
 
     <ContentBlock
       eyebrow="Wie erachter zit"
-      titel="Michael Beset en Sitefront"
+      titel="Wij zijn Michael en Mika"
       alineas={[
-        "Michael Beset is de oprichter en ontwikkelaar van PlayerPath. Met zijn bedrijf Sitefront bouwt hij websites en software voor ondernemers, vanuit Dordrecht. PlayerPath staat onder een eigen nummer ingeschreven bij de KvK: 42259694.",
-        "Omdat de maker zelf aan de telefoon zit, gaat een vraag of een verbeterpunt niet door drie afdelingen. Scholen die PlayerPath gebruiken, praten rechtstreeks met degene die het bouwt.",
+        "We kennen elkaar al jaren en hebben allebei iets met voetbal en ondernemen. Mika staat zelf als keeperstrainer op het veld. Als we het daarover hadden, ging het vaak over alles eromheen. Appjes over aanmeldingen, lijstjes in Excel, ouders die nog moeten betalen en een rooster dat weer verandert.",
+        "Zo kwamen we samen op het idee voor PlayerPath. We hebben eerst in de praktijk gekeken. Wat kost een trainer de meeste tijd, wat gaat er vaak mis en wat willen ouders eigenlijk weten? Met die antwoorden zijn we aan de slag gegaan en dit is de oplossing waar we op uitkwamen.",
+        "We studeren allebei nog en doen dit daarnaast met z'n tweeën. Je krijgt dus geen helpdesk, maar gewoon een van ons aan de lijn. PlayerPath staat ingeschreven bij de KvK onder nummer 42259694.",
       ]}
       kader={{
         titel: "Contact",
