@@ -17,13 +17,22 @@ export function codeUitLink(): string {
 const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
 const NIETS = { naam: "", sleutel: "" };
 
+// Scholen die Michael of Mika er later zelf bij zetten, staan niet in namen.json.
+// Die naam komt van dezelfde plek als de teller.
+async function vraagServer(code: string) {
+  const r = await fetch(`https://formulier.sitefront.nl/pp-teller.php?school=${code}`);
+  if (!r.ok) return NIETS;
+  const { naam = "", sleutel = "" } = await r.json();
+  return { naam: String(naam), sleutel: String(sleutel) };
+}
+
 export async function zoekSchool(code: string): Promise<{ naam: string; sleutel: string }> {
   if (!code) return NIETS;
   try {
     const lijst: Record<string, string> = await (await fetch(`${basis}/voor/namen.json`)).json();
     const id = Array.from((await hash(`pp1:${code}`)).slice(0, 6), (b) => b.toString(16).padStart(2, "0")).join("");
     const dicht = lijst[id];
-    if (!dicht) return NIETS;
+    if (!dicht) return await vraagServer(code);
     const bytes = Uint8Array.from(atob(dicht), (c) => c.charCodeAt(0));
     const stroom = new Uint8Array([...(await hash(`pp2:${code}`)), ...(await hash(`pp3:${code}`)), ...(await hash(`pp4:${code}`)), ...(await hash(`pp5:${code}`))]);
     const [naam = "", sleutel = ""] = new TextDecoder().decode(bytes.map((b, i) => b ^ stroom[i]!)).split("\n");
