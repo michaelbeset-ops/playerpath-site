@@ -14,13 +14,13 @@ const basis = import.meta.env.BASE_URL.replace(/\/$/, "");
 const app = "https://wa.me/31643125245";
 const groen = "inline-flex min-h-[3.25rem] items-center justify-center rounded-full bg-groen px-7 py-3 text-[16px] font-semibold text-zwart transition-colors hover:bg-groen-hover";
 const stappen = [
-  { id: "filmpje", kort: "Filmpje", titel: "Bekijk het filmpje", uitleg: "Duurt een halve minuut" },
+  { id: "filmpje", kort: "Filmpje", titel: "Bekijk het filmpje", uitleg: "Duurt 40 seconden, met geluid" },
   { id: "demo", kort: "Demo", titel: "Klik zelf door de demo", uitleg: "Zonder inloggen" },
   { id: "proberen", kort: "Proberen", titel: "Probeer het gratis", uitleg: "Twee weken lang" },
 ];
 const team = [
-  { naam: "Michael Beset", rol: "Oprichter en student ondernemerschap", linkedin: "https://www.linkedin.com/in/michael-beset-25822240a/" },
-  { naam: "Mika van Dooremalen", rol: "Oprichter, keeperstrainer en student rechten", linkedin: "https://www.linkedin.com/in/mika-van-dooremalen-9525961b7/" },
+  { naam: "Michael Beset", rol: "Oprichter", linkedin: "https://www.linkedin.com/in/michael-beset-25822240a/" },
+  { naam: "Mika van Dooremalen", rol: "Oprichter", linkedin: "https://www.linkedin.com/in/mika-van-dooremalen-9525961b7/" },
 ];
 ---
 
@@ -71,10 +71,10 @@ const team = [
     </section>
 
     <div data-scherm="filmpje" hidden>
-    <Sectie id="filmpje" label="Stap 1 van 3" titel="Bekijk het filmpje." tekst="Van een nieuwe inschrijving tot het rapport dat ouders op hun telefoon zien.">
+    <Sectie id="filmpje" label="Stap 1 van 3" titel="Bekijk het filmpje." tekst="Van losse appjes op dinsdagavond naar alles op één plek. Zet je geluid aan.">
       <div class="grid gap-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-center lg:gap-20">
-        <video id="film" class="aspect-[4/5] w-full rounded-[1.75rem] bg-inkt" controls playsinline preload="none" poster={`${basis}/voor/film.jpg`} width="1080" height="1350">
-          <source src={`${basis}/voor/film.mp4`} type="video/mp4" />
+        <video id="film" class="aspect-[4/5] w-full rounded-[1.75rem] bg-inkt" controls playsinline preload="none" poster={`${basis}/voor/film.jpg?v=2`} width="576" height="720">
+          <source src={`${basis}/voor/film.mp4?v=2`} type="video/mp4" />
         </video>
         <dl class="divide-y divide-rand border-y border-rand">
           {[
