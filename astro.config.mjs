@@ -14,7 +14,7 @@ export default defineConfig({
   // daar niet in: die is alleen zinvol na het versturen van het formulier.
   integrations: [
     sitemap({
-      filter: (pagina) => !pagina.includes('/bedankt') && !pagina.includes('/menu-opties'),
+      filter: (pagina) => !pagina.includes('/bedankt') && !pagina.includes('/menu-opties') && !pagina.includes('/voor/'),
       // De datum waarop de inhoud echt voor het laatst veranderde. Een datum
       // die bij elke build verspringt negeert Google; pas deze dus alleen aan
       // als je een pagina inhoudelijk wijzigt.
